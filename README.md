@@ -4,6 +4,8 @@ Eine Lern-App zum Thema Stromkreis (Heimat- und Sachunterricht, 4. Klasse): Stro
 
 ## Entwickeln
 
+Braucht Node.js 22 (ab 22.22.2), 24 (ab 24.15) oder 26 und neuer.
+
 ```
 npm install
 npm run dev     # lokal starten
@@ -14,7 +16,7 @@ npm run build   # fertige Seite in dist/
 ## Veröffentlichen mit GitHub Pages
 
 1. Auf GitHub ein neues Repository anlegen: öffentlich, mit einem neutralen Namen (ohne persönliche Angaben).
-2. Den Code dorthin pushen (Branch `main`).
+2. Den Code dorthin pushen, auf den Haupt-Branch `master` (oder `main`). Bei einem Push auf einen dieser beiden Branches startet die Veröffentlichung.
 3. Im Repository unter Settings → Pages bei „Source“ den Eintrag „GitHub Actions“ wählen.
 4. Der Workflow „Deploy“ baut die App und veröffentlicht sie. Die Adresse steht danach unter Settings → Pages.
 
