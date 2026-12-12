@@ -6,6 +6,8 @@
   import { hrefFor, navigate, type Route } from '../lib/router.svelte'
   import { correctAnswerItems } from '../quiz/answerText'
   import IllustrationView from '../quiz/ui/IllustrationView.svelte'
+  import SpeakButton from '../speech/SpeakButton.svelte'
+  import type { Question } from '../quiz/types'
   import { lastResult } from './Quiz.svelte'
 
   // Nach Neuladen ist der Modulspeicher leer: dann das gespeicherte Ergebnis nehmen.
@@ -18,6 +20,11 @@
   const message = share >= 0.9 ? 'Super!' : share >= 0.6 ? 'Gut gemacht!' : 'Du bist auf dem Weg – übe die Themen unten nochmal.'
   const title = (t: TopicId) => TOPICS.find(x => x.id === t)?.title ?? t
   const wrong = r?.items.filter(i => !i.correct) ?? []
+  // Vorlesen: Frage, richtige Antwort (nur die Texte) und Erklärung
+  const readAloud = (q: Question) => {
+    const lines = correctAnswerItems(q).map(a => a.text).filter(t => t !== '')
+    return [q.prompt, lines.length > 0 ? `Richtig ist: ${lines.join('. ')}.` : '', q.explain].filter(t => t !== '').join(' ')
+  }
   const again: Route = r?.spec.kind === 'topic' ? { name: 'quizTopic', topic: r.spec.topic } : { name: 'quizProbe' }
 </script>
 
@@ -50,7 +57,7 @@
         <h2>Hier lag die Lösung woanders</h2>
         {#each wrong as w (w.item.q.id)}
           <article class="card">
-            <h3>{w.item.q.prompt}</h3>
+            <div class="head"><h3>{w.item.q.prompt}</h3><SpeakButton text={readAloud(w.item.q)} /></div>
             <p class="right">Richtig ist:</p>
             <ul class="answers">
               {#each correctAnswerItems(w.item.q) as a, i (i)}
@@ -84,7 +91,8 @@
   }
   .chip.good { border-color: #2f9e44; background: #e6f7e9; }
   .card { margin: 0 0 1rem; padding: 0.75rem 1.25rem; border-radius: 1.25rem; background: #fff; border: 3px solid #d9c9a8; }
-  .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+  .card .head { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; flex: 1; }
   .right { margin: 0; font-weight: 700; color: #1f6f2f; }
   .card ul { margin: 0 0 0.5rem; padding-left: 1.25rem; }
   .answers li.pic { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 0.35rem 0; }

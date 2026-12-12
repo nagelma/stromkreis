@@ -18,7 +18,7 @@
     <div class="row"><p><strong>Merke:</strong> {block.text}</p><SpeakButton text={`Merke: ${block.text}`} /></div>
   </aside>
 {:else if block.type === 'figure'}
-  <figure><IllustrationView image={block.image} width={520} /><figcaption>{block.caption}</figcaption></figure>
+  <figure><IllustrationView image={block.image} width={520} /><figcaption><span>{block.caption}</span><SpeakButton text={block.caption} /></figcaption></figure>
 {:else if block.type === 'animation'}
   <div class="anim">
     {#if block.name === 'stromfluss'}<Stromfluss />
@@ -26,7 +26,8 @@
     {:else}<ReiheParallel />{/if}
   </div>
 {:else}
-  <ul>{#each block.items as item (item)}<li>{item}</li>{/each}</ul>
+  <!-- nach Stelle, nicht nach Text: Ein doppelter Punkt darf die Seite nicht abstürzen lassen -->
+  <div class="row"><ul>{#each block.items as item, i (i)}<li>{item}</li>{/each}</ul><SpeakButton text={block.items.map(t => t.replace(/[.!?:]\s*$/, '')).join('. ') + '.'} /></div>
 {/if}
 
 <style>
@@ -37,7 +38,8 @@
   .merke { margin: 1.25rem 0; padding: 0.75rem 1.25rem; border-radius: 1.25rem; background: #fff3c4; border: 3px solid var(--c-strom); }
   .merke strong { color: #8a4b00; }
   figure { margin: 1.25rem 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-  figcaption { text-align: center; font-size: 1rem; }
+  figcaption { display: flex; align-items: center; justify-content: center; gap: 0.75rem; text-align: center; font-size: 1rem; }
+  figcaption :global(.speak) { flex: none; }
   .anim { margin: 1.25rem 0; padding: 1rem; border-radius: 1.25rem; background: #fff; border: 3px solid #e6d9bd; }
-  ul { margin: 0.5rem 0; padding-left: 1.5rem; font-size: 1.15rem; line-height: 1.8; }
+  ul { margin: 0.5rem 0; padding-left: 1.5rem; font-size: 1.15rem; line-height: 1.8; flex: 1; }
 </style>

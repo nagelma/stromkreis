@@ -2,6 +2,7 @@
   import type { Answer, Prepared } from '../types'
   import IllustrationView from './IllustrationView.svelte'
   import QHead from './QHead.svelte'
+  import SpeakButton from '../../speech/SpeakButton.svelte'
 
   let { item, onanswer }: { item: Prepared; onanswer: (a: Answer) => void } = $props()
 
@@ -18,6 +19,13 @@
 
   const cur = $derived(links.length === n ? links : Array.from({ length: n }, () => -1))
   const done = $derived(n > 0 && cur.every(v => v >= 0))
+  // Vorlesen: linke Texte (Bilder kann man nicht vorlesen) und die Namen rechts
+  const readAloud = $derived.by(() => {
+    if (!q) return ''
+    const left = q.pairs.flatMap(p => (typeof p.left === 'string' ? [p.left] : []))
+    const right = rightOrder.map(r => q.pairs[r].right).join(', ')
+    return `${left.length > 0 ? `Links: ${left.join('. ')}. ` : ''}Die Namen: ${right}.`
+  })
 
   function connect(l: number, r: number) {
     const next = cur.map(v => (v === r ? -1 : v))
@@ -40,7 +48,7 @@
 {#if q}
   <section class="q">
     <QHead {q} />
-    <p class="q-hint">Tippe links etwas an, dann rechts den passenden Namen.</p>
+    <div class="q-hint-row"><p class="q-hint">Tippe links etwas an, dann rechts den passenden Namen.</p><SpeakButton text={readAloud} /></div>
     <div class="cols">
       <ul class="q-list">
         {#each q.pairs as p, l (l)}

@@ -2,6 +2,7 @@
   import type { Answer, Prepared } from '../types'
   import IllustrationView from './IllustrationView.svelte'
   import QHead from './QHead.svelte'
+  import SpeakButton from '../../speech/SpeakButton.svelte'
 
   let { item, onanswer }: { item: Prepared; onanswer: (a: Answer) => void } = $props()
 
@@ -17,6 +18,8 @@
 
   const slots = $derived(placed.length === (q?.items.length ?? 0) ? placed : (q?.items ?? []).map(() => null))
   const done = $derived(slots.length > 0 && slots.every(s => s !== null))
+  // Vorlesen: die zwei Körbe und alle Gegenstände
+  const readAloud = $derived(q ? `Die Körbe: ${q.buckets[0]} und ${q.buckets[1]}. Die Gegenstände: ${order.map(i => q.items[i].label).join(', ')}.` : '')
 
   function put(i: number, b: 0 | 1) {
     const next = [...slots]
@@ -61,7 +64,7 @@
 {#if q}
   <section class="q">
     <QHead {q} />
-    <p class="q-hint">Tippe einen Gegenstand an, dann den Korb. Du kannst ihn auch ziehen.</p>
+    <div class="q-hint-row"><p class="q-hint">Tippe einen Gegenstand an, dann den Korb. Du kannst ihn auch ziehen.</p><SpeakButton text={readAloud} /></div>
     <ul class="pool q-list" aria-label="Gegenstände">
       {#each order.filter(i => slots[i] === null) as i (i)}
         {@const it = q.items[i]}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Answer, Prepared } from '../types'
   import QHead from './QHead.svelte'
+  import SpeakButton from '../../speech/SpeakButton.svelte'
 
   let { item, onanswer }: { item: Prepared; onanswer: (a: Answer) => void } = $props()
 
@@ -12,6 +13,8 @@
     return m ? { gap: Number(m[1]) } : { text: s }
   }))
   const gapCount = $derived(q?.answers.length ?? 0)
+  // Vorlesen: Satz mit „Lücke“ und die Wörter zur Auswahl
+  const readAloud = $derived(q ? `${q.text.replace(/\{\d+\}/g, 'Lücke')} Die Wörter: ${q.choices.join(', ')}.` : '')
 
   /** Wortwahl (Index in choices) je Lücke, -1 = leer */
   let filled = $state<number[]>([])
@@ -39,7 +42,7 @@
 {#if q}
   <section class="q">
     <QHead {q} />
-    <p class="q-hint">Tippe eine Lücke an, dann das passende Wort.</p>
+    <div class="q-hint-row"><p class="q-hint">Tippe eine Lücke an, dann das passende Wort.</p><SpeakButton text={readAloud} /></div>
     <p class="text">
       {#each parts as p, k (k)}
         {#if 'gap' in p}
