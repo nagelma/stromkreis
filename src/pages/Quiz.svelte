@@ -1,17 +1,9 @@
 <script lang="ts" module>
-  import type { Answer, Prepared, QuizSpec } from '../quiz/types'
-  import type { TopicId } from '../content/topics'
+  import type { Answer, LastResult, Prepared, QuizSpec } from '../quiz/types'
 
-  export interface LastResult {
-    spec: QuizSpec
-    items: { item: Prepared; answer: Answer; correct: boolean }[]
-    score: number
-    total: number
-    strong: TopicId[]
-    weak: TopicId[]
-  }
+  export type { LastResult }
 
-  /** Das Ergebnis des letzten Durchgangs; die Ergebnisseite zeigt es an. */
+  /** Das Ergebnis des letzten Durchgangs; die Ergebnisseite zeigt es an (nach Neuladen aus stromkreis.lastResult). */
   export const lastResult: { value: LastResult | null } = { value: null }
 </script>
 
@@ -23,6 +15,7 @@
   import { progress } from '../progress/progress.svelte'
   import { drawQuiz } from '../quiz/draw'
   import { evaluate } from '../quiz/evaluate'
+  import { clearQuizRun, loadQuizRun, saveLastResult, saveQuizRun, specKey, storage } from '../quiz/persist'
   import { scoreQuiz } from '../quiz/score'
   import BuildQ from '../quiz/ui/BuildQ.svelte'
   import ChoiceQ from '../quiz/ui/ChoiceQ.svelte'
@@ -37,19 +30,34 @@
   const recent = (s: QuizSpec) => lastQuiz(progress.value, s.kind, s.kind === 'topic' ? s.topic : undefined)?.questionIds ?? []
   // Die Seite wird pro Route neu aufgebaut (App), spec ändert sich nie.
   // svelte-ignore state_referenced_locally
-  const items = drawQuiz(QUESTIONS, spec, mulberry32(Date.now()), recent(spec))
-  const answers: Answer[] = []
-  let idx = $state(0)
+  const key = specKey(spec)
+  const st = storage()
+  // Nach Neuladen geht derselbe Test bei derselben Frage weiter; sonst (oder bei kaputten Daten) beginnt ein neuer.
+  const saved = loadQuizRun(st, key, QUESTIONS)
+  // svelte-ignore state_referenced_locally
+  const items: Prepared[] = saved?.items ?? drawQuiz(QUESTIONS, spec, mulberry32(Date.now()), recent(spec))
+  const answers: Answer[] = saved ? [...saved.answers] : []
+  let idx = $state(saved?.idx ?? 0)
+  let finished = false
+  if (!saved && items.length > 0) saveQuizRun(st, key, items, 0, answers)
 
   const COMPONENTS = { choice: ChoiceQ, truefalse: TrueFalseQ, findError: FindErrorQ, sort: SortQ, match: MatchQ, cloze: ClozeQ, build: BuildQ }
 
   function answered(a: Answer) {
+    if (finished) return // Doppeltipp auf das letzte „Weiter“
     // Keine Rückmeldung während des Tests: gewertet wird erst am Ende.
     answers[idx] = a
-    if (idx + 1 < items.length) { idx++; return }
+    if (idx + 1 < items.length) {
+      idx++
+      saveQuizRun(st, key, items, idx, answers)
+      return
+    }
+    finished = true
     const graded = items.map((item, i) => ({ item, answer: answers[i], correct: evaluate(item.q, answers[i]) }))
     const s = scoreQuiz(graded.map(g => ({ q: g.item.q, correct: g.correct })))
     lastResult.value = { spec, items: graded, ...s }
+    saveLastResult(st, lastResult.value)
+    clearQuizRun(st)
     progress.update(p => addQuiz(p, {
       kind: spec.kind, ...(spec.kind === 'topic' ? { topic: spec.topic } : {}),
       date: new Date().toISOString(), score: s.score, total: s.total,

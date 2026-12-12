@@ -1,13 +1,16 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { lessonFor } from '../content/index'
+  import { QUESTIONS, lessonFor } from '../content/index'
+  import { loadLastResult, storage } from '../quiz/persist'
   import { TOPICS, type TopicId } from '../content/topics'
   import { hrefFor, navigate, type Route } from '../lib/router.svelte'
   import { correctAnswerLines } from '../quiz/answerText'
   import { lastResult } from './Quiz.svelte'
 
-  const r = lastResult.value
-  // Ohne Ergebnis (z. B. nach Neuladen) gibt es nichts zu zeigen.
+  // Nach Neuladen ist der Modulspeicher leer: dann das gespeicherte Ergebnis nehmen.
+  const r = lastResult.value ?? loadLastResult(storage(), QUESTIONS)
+  if (r) lastResult.value = r
+  // Ohne Ergebnis gibt es nichts zu zeigen.
   onMount(() => { if (!r) navigate({ name: 'tests' }) })
 
   const share = r && r.total > 0 ? r.score / r.total : 0

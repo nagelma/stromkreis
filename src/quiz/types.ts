@@ -27,6 +27,16 @@ export interface Prepared { q: Question; optionOrder?: number[]; itemOrder?: num
 
 export type QuizSpec = { kind: 'topic'; topic: TopicId } | { kind: 'probe' }
 
+/** Ergebnis eines fertigen Durchgangs, wie es die Ergebnisseite zeigt */
+export interface LastResult {
+  spec: QuizSpec
+  items: { item: Prepared; answer: Answer; correct: boolean }[]
+  score: number
+  total: number
+  strong: TopicId[]
+  weak: TopicId[]
+}
+
 export const TOPIC_QUIZ_SIZE = 6
 export const PROBE_SIZE = 14
 export const PROBE_TOPICS: TopicId[] = ['stromkreis', 'bauteile', 'leiter', 'schalter', 'schaltplan', 'schaltungen', 'gefahren']
