@@ -198,8 +198,9 @@
     try { root?.setPointerCapture(e.pointerId) } catch { /* Zeiger schon weg */ }
   }
 
+  // Ein zweiter Finger darf nichts am Zustand des ersten ändern (Menü, Kiste, downPt, Zeiger-Capture).
   function onBoardDown(e: PointerEvent) {
-    if (e.button !== 0) return
+    if (e.button !== 0 || !gestures.accepts(e.pointerId)) return
     if (menu) { menu = null; return } // Tippen anderswo schließt nur das Menü
     boxOpen = false
     const pt = toBoard(e)
@@ -220,8 +221,8 @@
   }
 
   function onPick(e: PointerEvent, item: PaletteItem) {
-    if (e.button !== 0) return
     e.preventDefault()
+    if (e.button !== 0 || !gestures.accepts(e.pointerId)) return
     menu = null
     const pt = toBoard(e)
     downPt = pt
@@ -232,6 +233,7 @@
   const onMove = (e: PointerEvent) => gestures.move(e.pointerId, toBoard(e), overPalette(e))
   const onUp = (e: PointerEvent) => gestures.up(e.pointerId, toBoard(e), overPalette(e))
   function onCancel(e: PointerEvent) {
+    if (!gestures.owns(e.pointerId)) return // fremder Finger oder Geste schon beendet
     gestures.cancel(e.pointerId)
     drag = null
     wireDrag = null

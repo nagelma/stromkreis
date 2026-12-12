@@ -73,9 +73,20 @@ export function createGestures(emit: (a: GestureAction) => string | void, timers
   }
 
   return {
-    down(pointerId: number, pt: Point, target: Target): void {
+    /** Würde `down` diesen Finger annehmen? (frei, oder derselbe Finger nach verlorenem up) */
+    accepts(pointerId: number): boolean {
+      return !active || active.pointerId === pointerId;
+    },
+
+    /** Gehört die laufende Geste diesem Finger? */
+    owns(pointerId: number): boolean {
+      return !!active && active.pointerId === pointerId;
+    },
+
+    /** Liefert false, wenn der Finger ignoriert wird (zweiter Finger). */
+    down(pointerId: number, pt: Point, target: Target): boolean {
       if (active && active.pointerId === pointerId) { stopTimer(active); active = null } // up ging verloren
-      if (active) return; // zweiter Finger
+      if (active) return false; // zweiter Finger
       const a: Active = { pointerId, start: { ...pt }, target, mode: 'pending' };
       active = a;
       if (target.kind === 'part' || target.kind === 'wire') {
@@ -87,6 +98,7 @@ export function createGestures(emit: (a: GestureAction) => string | void, timers
           emit({ type: 'longPress', target: longTarget });
         }, LONG_PRESS_MS);
       }
+      return true;
     },
 
     move(pointerId: number, pt: Point, _overPalette: boolean): void {

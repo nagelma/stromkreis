@@ -197,3 +197,42 @@ describe('cancel', () => {
     expect(emitted).toEqual([{ type: 'tapPart', id: 'L1' }]);
   });
 });
+
+describe('Zeiger-Buchhaltung für die Werkbank', () => {
+  test('accepts: frei oder derselbe Finger ja, zweiter Finger nein', () => {
+    expect(g.accepts(1)).toBe(true);
+    expect(g.down(1, P, { kind: 'part', id: 'L1' })).toBe(true);
+    expect(g.accepts(1)).toBe(true);
+    expect(g.accepts(2)).toBe(false);
+    expect(g.down(2, P, { kind: 'part', id: 'B1' })).toBe(false);
+  });
+
+  test('owns: nur der aktive Finger, nach up/cancel keiner', () => {
+    expect(g.owns(1)).toBe(false);
+    g.down(1, P, { kind: 'part', id: 'L1' });
+    expect(g.owns(1)).toBe(true);
+    expect(g.owns(2)).toBe(false);
+    g.cancel(2);
+    expect(g.owns(1)).toBe(true);
+    g.up(1, P, false);
+    expect(g.owns(1)).toBe(false);
+    g.down(3, P, { kind: 'empty' });
+    g.cancel(3);
+    expect(g.owns(3)).toBe(false);
+  });
+
+  test('Ziehen des ersten Fingers läuft weiter, wenn ein zweiter Finger kommt und geht', () => {
+    g.down(1, P, { kind: 'part', id: 'L1' });
+    g.move(1, { x: 230, y: 200 }, false);
+    g.down(2, { x: 500, y: 500 }, { kind: 'empty' });
+    g.cancel(2);
+    g.up(2, { x: 500, y: 500 }, false);
+    g.move(1, { x: 260, y: 200 }, false);
+    g.up(1, { x: 260, y: 200 }, false);
+    expect(emitted).toEqual([
+      { type: 'dragPart', id: 'L1', x: 230, y: 200 },
+      { type: 'dragPart', id: 'L1', x: 260, y: 200 },
+      { type: 'dropPart', id: 'L1', x: 260, y: 200, overPalette: false },
+    ]);
+  });
+});
