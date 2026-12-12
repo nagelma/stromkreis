@@ -79,9 +79,9 @@ export const leiterQuestions: Question[] = [
   {
     id: 'leiter-08', topic: 'leiter', type: 'cloze',
     prompt: 'Setze die richtigen Wörter ein.',
-    text: 'Metalle sind {0}. Holz, Kunststoff und Glas sind {1}. Man nennt sie auch {2}.',
-    choices: ['Leiter', 'Nichtleiter', 'Isolatoren', 'Lämpchen'],
-    answers: ['Leiter', 'Nichtleiter', 'Isolatoren'],
+    text: 'Metalle lassen den Strom durch, sie sind {0}. Holz, Kunststoff und Glas lassen ihn nicht durch, sie sind {1}.',
+    choices: ['Leiter', 'Nichtleiter', 'Lämpchen'],
+    answers: ['Leiter', 'Nichtleiter'],
     explain: 'Leiter lassen den Strom durch. Nichtleiter, auch Isolatoren genannt, lassen ihn nicht durch.',
   },
   {
