@@ -44,12 +44,22 @@ export const schaltplanQuestions: Question[] = [
     id: 'schaltplan-01', topic: 'schaltplan', type: 'match',
     prompt: 'Welches Schaltzeichen gehört zu welchem Bauteil?',
     pairs: [
+      { left: { kind: 'svg', name: 'symbol-batterie' }, right: 'Batterie' },
+      { left: { kind: 'svg', name: 'symbol-lampe' }, right: 'Lampe' },
+      { left: { kind: 'svg', name: 'symbol-schalter-offen' }, right: 'Schalter offen' },
+      { left: { kind: 'svg', name: 'symbol-schalter-zu' }, right: 'Schalter geschlossen' },
+    ],
+    explain: 'Die Batterie hat einen langen und einen kurzen Strich, die Lampe einen Kreis mit Kreuz. Beim offenen Schalter ist die Linie schräg, beim geschlossenen gerade.',
+  },
+  {
+    id: 'schaltplan-14', topic: 'schaltplan', type: 'match',
+    prompt: 'Welche Beschreibung gehört zu welchem Schaltzeichen?',
+    pairs: [
       { left: 'Ein langer dünner und ein kurzer dicker Strich', right: 'Batterie' },
       { left: 'Ein Kreis mit einem Kreuz', right: 'Lampe' },
       { left: 'Eine Linie, die schräg weg vom zweiten Punkt zeigt', right: 'Schalter offen' },
-      { left: 'Eine gerade Linie von einem Punkt zum anderen', right: 'Schalter geschlossen' },
     ],
-    explain: 'Die Batterie hat einen langen und einen kurzen Strich, die Lampe einen Kreis mit Kreuz. Beim offenen Schalter ist die Linie schräg, beim geschlossenen gerade.',
+    explain: 'Der lange dünne Strich ist der Pluspol, der kurze dicke der Minuspol. Beim offenen Schalter berührt die Linie den zweiten Punkt nicht.',
   },
   {
     id: 'schaltplan-02', topic: 'schaltplan', type: 'choice',
