@@ -6,5 +6,5 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [svelte()],
   resolve: { conditions: ['browser'] },
-  test: { environment: 'jsdom', globals: true },
+  test: { environment: 'jsdom', globals: true, setupFiles: ['./tests/setup.ts'] },
 })

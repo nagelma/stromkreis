@@ -4,6 +4,9 @@
   import Placeholder from './pages/Placeholder.svelte'
   import Build from './pages/Build.svelte'
   import BuildTask from './pages/BuildTask.svelte'
+  import TestHome from './pages/TestHome.svelte'
+  import Quiz from './pages/Quiz.svelte'
+  import Result from './pages/Result.svelte'
 </script>
 
 {#if router.route.name === 'home'}
@@ -19,11 +22,13 @@
     <BuildTask taskId={router.route.taskId} />
   {/key}
 {:else if router.route.name === 'tests'}
-  <Placeholder title="Testen" />
+  <TestHome />
 {:else if router.route.name === 'quizTopic'}
-  <Placeholder title="Kurztest" />
+  {#key router.route.topic}
+    <Quiz spec={{ kind: 'topic', topic: router.route.topic }} />
+  {/key}
 {:else if router.route.name === 'quizProbe'}
-  <Placeholder title="Probe" />
+  <Quiz spec={{ kind: 'probe' }} />
 {:else if router.route.name === 'result'}
-  <Placeholder title="Ergebnis" />
+  <Result />
 {/if}

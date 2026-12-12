@@ -1,0 +1,49 @@
+import { fireEvent, render, screen } from '@testing-library/svelte'
+import { QUESTIONS } from '../../src/content/index'
+import { progress } from '../../src/progress/progress.svelte'
+import Quiz, { lastResult } from '../../src/pages/Quiz.svelte'
+import Result from '../../src/pages/Result.svelte'
+import { tf } from './helpers'
+
+afterEach(() => { QUESTIONS.length = 0; lastResult.value = null })
+
+test('Quiz ohne Fragen zeigt freundlichen Hinweis und Zurück-Knopf', () => {
+  render(Quiz, { spec: { kind: 'topic', topic: 'stromkreis' } })
+  expect(screen.getByText('Hier gibt es noch keine Fragen')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Zurück' })).toBeInTheDocument()
+})
+
+test('Quiz: keine Rückmeldung unterwegs, am Ende Ergebnis und gespeicherter Eintrag', async () => {
+  QUESTIONS.push(tf('a', 'stromkreis'), tf('b', 'stromkreis'))
+  const before = progress.value.quizzes.length
+  render(Quiz, { spec: { kind: 'topic', topic: 'stromkreis' } })
+  expect(screen.getByText('Frage 1 von 2')).toBeInTheDocument()
+  await fireEvent.click(screen.getByRole('button', { name: 'Stimmt' }))
+  await fireEvent.click(screen.getByRole('button', { name: 'Weiter' }))
+  expect(screen.getByText('Frage 2 von 2')).toBeInTheDocument()
+  expect(screen.queryByText(/richtig|falsch/i)).not.toBeInTheDocument()
+  await fireEvent.click(screen.getByRole('button', { name: 'Stimmt nicht' }))
+  await fireEvent.click(screen.getByRole('button', { name: 'Weiter' }))
+  expect(lastResult.value).toMatchObject({ score: 1, total: 2 })
+  const rec = progress.value.quizzes.at(-1)
+  expect(progress.value.quizzes.length).toBe(before + 1)
+  expect(rec).toMatchObject({ kind: 'topic', topic: 'stromkreis', score: 1, total: 2 })
+  expect(rec?.questionIds.sort()).toEqual(['a', 'b'])
+})
+
+test('Result zeigt Punkte, freundlichen Satz, falsche Frage mit Erklärung – keine Note', () => {
+  lastResult.value = {
+    spec: { kind: 'probe' }, score: 1, total: 2, strong: [], weak: ['stromkreis'],
+    items: [
+      { item: { q: tf('a', 'stromkreis') }, answer: true, correct: true },
+      { item: { q: { ...tf('b', 'stromkreis'), prompt: 'Zweite?', explain: 'Weil.' } }, answer: false, correct: false },
+    ],
+  }
+  render(Result)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('1 von 2 Punkten')
+  expect(screen.getByText('Du bist auf dem Weg – übe die Themen unten nochmal.')).toBeInTheDocument()
+  expect(screen.getByText('Zweite?')).toBeInTheDocument()
+  expect(screen.getByText('Weil.')).toBeInTheDocument()
+  expect(screen.getByText('Stimmt.')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /Der einfache Stromkreis/ })).toHaveAttribute('href', '#/lernen/stromkreis')
+})
