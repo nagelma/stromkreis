@@ -1,0 +1,21 @@
+:root {
+  --c-strom: #f59e0b;
+  --c-plus: #d62839;
+  --c-minus: #2b4a7a;
+  --c-holz: #c8935a;
+  --c-papier: #fff8ec;
+  --c-text: #25201a;
+  font-family: 'Andika', system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--c-text);
+  background: var(--c-papier);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; min-height: 100vh; touch-action: manipulation; }
+
+h1 { font-size: 2rem; line-height: 1.2; }
+
+a, button { -webkit-tap-highlight-color: transparent; }
