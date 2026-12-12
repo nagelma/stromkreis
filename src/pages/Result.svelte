@@ -4,7 +4,8 @@
   import { loadLastResult, storage } from '../quiz/persist'
   import { TOPICS, type TopicId } from '../content/topics'
   import { hrefFor, navigate, type Route } from '../lib/router.svelte'
-  import { correctAnswerLines } from '../quiz/answerText'
+  import { correctAnswerItems } from '../quiz/answerText'
+  import IllustrationView from '../quiz/ui/IllustrationView.svelte'
   import { lastResult } from './Quiz.svelte'
 
   // Nach Neuladen ist der Modulspeicher leer: dann das gespeicherte Ergebnis nehmen.
@@ -51,7 +52,12 @@
           <article class="card">
             <h3>{w.item.q.prompt}</h3>
             <p class="right">Richtig ist:</p>
-            <ul>{#each correctAnswerLines(w.item.q) as line, i (i)}<li>{line}</li>{/each}</ul>
+            <ul class="answers">
+              {#each correctAnswerItems(w.item.q) as a, i (i)}
+                <!-- Hier darf das Bild leuchten: Die Antwort ist ja schon verraten. -->
+                <li class:pic={!!a.image}>{#if a.image}<IllustrationView image={a.image} width={w.item.q.type === 'match' ? 130 : 280} />{/if}{#if a.text}<span>{a.text}</span>{/if}</li>
+              {/each}
+            </ul>
             <p class="explain">{w.item.q.explain}</p>
           </article>
         {/each}
@@ -81,6 +87,7 @@
   .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
   .right { margin: 0; font-weight: 700; color: #1f6f2f; }
   .card ul { margin: 0 0 0.5rem; padding-left: 1.25rem; }
+  .answers li.pic { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 0.35rem 0; }
   .explain { margin: 0; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
   .btn {
