@@ -56,6 +56,7 @@ export const schalterTasks: BuildTask[] = [
     hint: 'Jedes Lämpchen bekommt seinen eigenen Weg zur Batterie. In jedem Weg sitzt ein Schalter. Probiere beide Schalter aus.',
     palette: [BATTERY, LAMP, SWITCH],
     check: c => unlessShort(c, () => {
+      if (count(c, 'battery') !== 1) return fail(count(c, 'battery') === 0 ? 'Du brauchst eine Batterie.' : 'Nimm nur eine Batterie. Beide Lämpchen hängen an ihr.');
       if (count(c, 'switch') < 2) return fail('Du brauchst zwei Schalter.');
       if (count(c, 'lamp') < 2) return fail('Du brauchst zwei Lämpchen.');
       const ss = switches(c);

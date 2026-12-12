@@ -57,6 +57,25 @@ const woodBypassed: Circuit = { parts: conductorTest('holzstaebchen').parts, wir
 const parallelWithBypass: Circuit = { parts: twoLampsParallel.parts, wires: [...twoLampsParallel.wires, wire('W5', ['L1', 0], ['L1', 1])] };
 // zwei Schalter, aber die Rückleitung der Lämpchen fehlt: nichts leuchtet
 const ownSwitchesHalfWired: Circuit = { parts: parallelWithOwnSwitch(true, true).parts, wires: parallelWithOwnSwitch(true, true).wires.slice(0, 4) };
+// getrennte Kreise, je mit eigener Batterie (und Schalter)
+const separateLoops = (n: number, withSwitches = false): Circuit => {
+  const parts = [] as Circuit['parts'];
+  const wires = [] as Circuit['wires'];
+  for (let i = 1; i <= n; i++) {
+    parts.push(battery(`B${i}`), lamp(`L${i}`));
+    if (withSwitches) {
+      parts.push(sw(`S${i}`, true));
+      wires.push(wire(`Wa${i}`, [`B${i}`, 0], [`S${i}`, 0]), wire(`Wb${i}`, [`S${i}`, 1], [`L${i}`, 0]));
+    } else wires.push(wire(`Wa${i}`, [`B${i}`, 0], [`L${i}`, 0]));
+    wires.push(wire(`Wc${i}`, [`L${i}`, 1], [`B${i}`, 1]));
+  }
+  return { parts, wires };
+};
+// Kurzschluss nur bei geschlossenem Schalter: Plus – Schalter – Minus, dazu ein funktionierender Lämpchen-Kreis
+const shortOnlyWhenClosed = (closed: boolean): Circuit => ({
+  parts: [...simpleCircuit.parts, sw('S1', closed)],
+  wires: [...simpleCircuit.wires, wire('W3', ['B1', 0], ['S1', 0]), wire('W4', ['S1', 1], ['B1', 1])],
+});
 const switchHanging: Circuit = { parts: [...simpleCircuit.parts, sw('S1', true)], wires: simpleCircuit.wires };
 
 const SOLUTIONS: Record<string, Circuit> = {
@@ -89,13 +108,13 @@ const WRONG: Record<string, Circuit[]> = {
   'leiter-3': [conductorTest('radiergummi'), conductorTest('bueroklammer')],
   'schalter-1': [simpleCircuit, switchHanging, directShort],
   'schalter-2': [switchInSeries(true), parallelWithOwnSwitch(true, true), switchAndShort],
-  'schalter-3': [switchBeforeParallel(true), twoSwitchesInSeries, ownSwitchesHalfWired],
+  'schalter-3': [separateLoops(2, true), switchBeforeParallel(true), twoSwitchesInSeries, ownSwitchesHalfWired],
   'schaltplan-1': [simpleCircuit, switchHanging],
   'schaltplan-2': [twoLampsParallel, simpleCircuit, threeSeries],
   'schaltplan-3': [parallelWithOwnSwitch(true, true), switchWithSeriesLamps, twoLampsParallel],
   'schaltungen-1': [twoLampsParallel, simpleCircuit, threeSeries],
-  'schaltungen-2': [twoLampsSeries, simpleCircuit, threeParallel],
-  'schaltungen-3': [threeSeries, twoLampsParallel, { parts: threeParallel.parts, wires: threeParallel.wires.slice(0, 5) }],
+  'schaltungen-2': [separateLoops(2), twoLampsSeries, simpleCircuit, threeParallel],
+  'schaltungen-3': [separateLoops(3), threeSeries, twoLampsParallel, { parts: threeParallel.parts, wires: threeParallel.wires.slice(0, 5) }],
   'gefahren-1': [simpleCircuit, openCircuit, { parts: [], wires: [] }],
   'gefahren-2': [bypassedLamp, directShort, openCircuit],
   'gefahren-3': [parallelWithBypass, simpleCircuit, bypassedLamp],
@@ -161,8 +180,7 @@ test('Kurzschluss lässt schalter-2 scheitern, mit Meldung, die „Kurzschluss�
   expect(r.message).toContain('Kurzschluss');
 });
 
-test('Kurzschluss lässt jede Prüfung außer gefahren-1 scheitern, auch bei offenem Schalter', () => {
-  const shortWhenClosed: Circuit = { ...switchAndShort, parts: switchAndShort.parts.map(p => (p.id === 'S1' ? { ...p, closed: false } : p)) };
+test('Kurzschluss lässt jede Prüfung außer gefahren-1 scheitern (Kabel von Plus nach Minus)', () => {
   for (const t of BUILD_TASKS) {
     const r = t.check(directShort); // nur Batterie und Kabel von Plus nach Minus
     if (t.id === 'gefahren-1') expect(r.ok).toBe(true);
@@ -171,7 +189,17 @@ test('Kurzschluss lässt jede Prüfung außer gefahren-1 scheitern, auch bei off
       expect(r.message, t.id).toContain('Kurzschluss');
     }
   }
-  expect(simulate(shortWhenClosed).short).toBe(true); // Kurzschluss gilt auch mit offenem Schalter-Zustand (Kabel Plus-Minus)
+});
+
+test('Kurzschluss, der erst bei geschlossenem Schalter entsteht, lässt die Prüfung auch bei offenem Schalter scheitern', () => {
+  const c = shortOnlyWhenClosed(false);
+  expect(simulate(c).short).toBe(false);
+  expect(simulate(shortOnlyWhenClosed(true)).short).toBe(true);
+  for (const id of ['stromkreis-1', 'schalter-1', 'schaltplan-1']) {
+    const r = taskById(id)!.check(c);
+    expect(r.ok, id).toBe(false);
+    expect(r.message, id).toContain('Kurzschluss');
+  }
 });
 
 test('Meldungen: freundlich, nicht leer, ohne Zahlen', () => {

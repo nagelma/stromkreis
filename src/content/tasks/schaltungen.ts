@@ -24,7 +24,7 @@ export const schaltungenTasks: BuildTask[] = [
     hint: 'Bei der Parallelschaltung hat jedes Lämpchen seinen eigenen Weg zur Batterie. Der Strom teilt sich auf.',
     palette: [BATTERY, LAMP],
     check: c => unlessShort(c, () => {
-      if (count(c, 'battery') === 0) return fail('Du brauchst eine Batterie.');
+      if (count(c, 'battery') !== 1) return fail(count(c, 'battery') === 0 ? 'Du brauchst eine Batterie.' : 'Nimm nur eine Batterie. Beide Lämpchen hängen an ihr.');
       if (count(c, 'lamp') !== 2) return fail('Du brauchst genau zwei Lämpchen.');
       if (lit(c).length < 2) return fail('Noch leuchten nicht beide Lämpchen. Jedes Lämpchen braucht Kabel zum Pluspol und zum Minuspol.');
       return isParallel(c, lamps(c))
@@ -38,7 +38,7 @@ export const schaltungenTasks: BuildTask[] = [
     hint: 'Hängen die Lämpchen hintereinander, werden sie schwach. Gib jedem Lämpchen seinen eigenen Weg zur Batterie.',
     palette: [BATTERY, LAMP],
     check: c => unlessShort(c, () => {
-      if (count(c, 'battery') === 0) return fail('Du brauchst eine Batterie.');
+      if (count(c, 'battery') !== 1) return fail(count(c, 'battery') === 0 ? 'Du brauchst eine Batterie.' : 'Nimm nur eine Batterie. Alle drei Lämpchen hängen an ihr.');
       if (count(c, 'lamp') !== 3) return fail('Du brauchst genau drei Lämpchen.');
       if (lit(c).length < 3) return fail('Noch leuchten nicht alle drei Lämpchen. Jedes braucht einen Weg durch den Stromkreis.');
       if (!isParallel(c, lamps(c))) return fail('Die Lämpchen leuchten nur schwach. Gib jedem Lämpchen seinen eigenen Weg zur Batterie.');
