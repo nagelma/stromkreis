@@ -5,6 +5,7 @@ import { dirname } from 'node:path'
 import { QUESTIONS, LESSONS } from '../src/content/index'
 import { TOPICS } from '../src/content/topics'
 import { correctAnswerLines } from '../src/quiz/answerText'
+import { taskById } from '../src/content/tasks'
 import type { Illustration, Question } from '../src/quiz/types'
 import type { Block } from '../src/content/lessons/types'
 
@@ -16,13 +17,31 @@ function img(i: Illustration): string {
 
 function block(b: Block): string {
   switch (b.type) {
-    case 'h': return `#### ${b.text}`
+    case 'h': return `##### ${b.text}`
     case 'p': return b.text
     case 'merke': return `> **Merke:** ${b.text}`
     case 'figure': return `${img(b.image)} ${b.caption}`
     case 'animation': return `[Animation: ${b.name}]`
     case 'list': return b.items.map(t => `- ${t}`).join('\n')
   }
+}
+
+function firstSentence(t: string): string {
+  return t.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? t
+}
+
+/** Wie correctAnswerLines, aber ohne die allgemeinen Platzhalter bei „findError“ und „build“. */
+function exportAnswerLines(q: Question): string[] {
+  if (q.type === 'findError') {
+    // Die Stellen im Bild haben keine Beschriftung; deshalb der erste Satz der Erklärung als Antwort.
+    return [`Richtige Stelle im Bild (laut Erklärung): ${firstSentence(q.explain)}`]
+  }
+  if (q.type === 'build') {
+    const t = taskById(q.taskId)
+    if (!t) return [`Bauaufgabe ${q.taskId} (nicht gefunden)`]
+    return [`Bauaufgabe „${t.title}“ (${t.id})`, `Aufgabentext für das Kind: ${t.prompt}`, `Tipp für das Kind: ${t.hint}`]
+  }
+  return correctAnswerLines(q)
 }
 
 function questionBody(q: Question): string[] {
@@ -43,7 +62,7 @@ function questionBody(q: Question): string[] {
       break
     default:
   }
-  out.push('**Richtig:**', ...correctAnswerLines(q).map(l => `- ${l}`), `**Erklärung:** ${q.explain}`)
+  out.push('**Richtig:**', ...exportAnswerLines(q).map(l => `- ${l}`), `**Erklärung:** ${q.explain}`)
   return out
 }
 

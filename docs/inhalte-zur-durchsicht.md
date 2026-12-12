@@ -9,7 +9,7 @@ Themen: 8, Fragen: 99.
 
 **Der einfache Stromkreis**
 
-#### Damit das Lämpchen leuchtet
+##### Damit das Lämpchen leuchtet
 
 Du brauchst eine Batterie, ein Lämpchen und Kabel. Aber die Kabel müssen richtig liegen. Sonst bleibt das Lämpchen dunkel.
 
@@ -159,7 +159,7 @@ Fächer: Es leuchtet / Es bleibt dunkel
 
 **Richtig:**
 
-- Die Stelle mit dem Fehler.
+- Richtige Stelle im Bild (laut Erklärung): Am Minuspol hängt kein Kabel.
 
 **Erklärung:** Am Minuspol hängt kein Kabel. Beide Kabel liegen am Pluspol. Das zweite Kabel muss zum Minuspol führen.
 
@@ -187,7 +187,11 @@ Fächer: Es leuchtet / Es bleibt dunkel
 
 **Richtig:**
 
-- Bauaufgabe: Mach den Kreis zu
+- Bauaufgabe „Mach den Kreis zu“ (stromkreis-2)
+
+- Aufgabentext für das Kind: Hier fehlt etwas: Mach den Kreis zu! Dann leuchtet das Lämpchen.
+
+- Tipp für das Kind: Ein Kabel liegt schon da. Der Strom muss auch wieder zur Batterie zurück. Verbinde das Lämpchen mit dem Minuspol.
 
 **Erklärung:** Das fehlende Kabel führt vom Lämpchen zurück zum Minuspol. So schließt sich der Kreis.
 
@@ -197,7 +201,7 @@ Fächer: Es leuchtet / Es bleibt dunkel
 
 **Bauteile kennen**
 
-#### Die wichtigsten Bauteile
+##### Die wichtigsten Bauteile
 
 [Bild: batterie-pole] Die Flachbatterie (4,5 V) hat zwei Laschen: den Pluspol (+) und den Minuspol (−).
 
@@ -407,7 +411,7 @@ Fächer: Batterie / Lämpchen
 
 **Leiter und Nichtleiter**
 
-#### Wer lässt den Strom durch?
+##### Wer lässt den Strom durch?
 
 Nicht jeder Gegenstand lässt Strom durch. Das kannst du mit einem Prüfstand testen. Das ist ein Stromkreis mit einer Lücke. In die Lücke legst du den Gegenstand.
 
@@ -569,7 +573,7 @@ Auswahl: Leiter, Nichtleiter, Lämpchen
 
 **Richtig:**
 
-- Die Stelle mit dem Fehler.
+- Richtige Stelle im Bild (laut Erklärung): Nagel und Münze sind Metalle und leiten.
 
 **Erklärung:** Nagel und Münze sind Metalle und leiten. Das Gummiband ist ein Nichtleiter. Es unterbricht den Kreis.
 
@@ -617,7 +621,11 @@ Auswahl: Leiter, Nichtleiter, Lämpchen
 
 **Richtig:**
 
-- Bauaufgabe: Prüfstand mit Büroklammer
+- Bauaufgabe „Prüfstand mit Büroklammer“ (leiter-1)
+
+- Aufgabentext für das Kind: Baue einen Prüfstand: Batterie, Lämpchen und eine Lücke für Gegenstände. Teste die Büroklammer.
+
+- Tipp für das Kind: Die Büroklammer kommt mitten in den Stromkreis, in die Lücke. Der Strom muss durch sie hindurch fließen.
 
 **Erklärung:** Die Büroklammer liegt mitten im Kreis und das Lämpchen leuchtet. Also ist sie ein Leiter.
 
@@ -627,7 +635,7 @@ Auswahl: Leiter, Nichtleiter, Lämpchen
 
 **Der Schalter**
 
-#### Strom an und aus
+##### Strom an und aus
 
 Mit einem Schalter kannst du den Stromkreis öffnen und schließen. So machst du das Licht an und aus, ohne ein Kabel abzuziehen.
 
@@ -779,7 +787,7 @@ Auswahl: Reißnägel, Büroklammer, an, aus, Papier
 
 **Richtig:**
 
-- Die Stelle mit dem Fehler.
+- Richtige Stelle im Bild (laut Erklärung): Der Schalter unten ist offen.
 
 **Erklärung:** Der Schalter unten ist offen. Er unterbricht den Stromkreis. Der obere Schalter ist geschlossen.
 
@@ -829,7 +837,11 @@ Auswahl: Reißnägel, Büroklammer, an, aus, Papier
 
 **Richtig:**
 
-- Bauaufgabe: Zwei Lämpchen, zwei Schalter
+- Bauaufgabe „Zwei Lämpchen, zwei Schalter“ (schalter-3)
+
+- Aufgabentext für das Kind: Baue zwei Lämpchen, jedes mit einem eigenen Schalter.
+
+- Tipp für das Kind: Jedes Lämpchen bekommt seinen eigenen Weg zur Batterie. In jedem Weg sitzt ein Schalter. Probiere beide Schalter aus.
 
 **Erklärung:** Jedes Lämpchen hat seinen eigenen Weg zur Batterie. Der Schalter in diesem Weg schaltet nur dieses Lämpchen.
 
@@ -839,7 +851,7 @@ Auswahl: Reißnägel, Büroklammer, an, aus, Papier
 
 **Schaltzeichen und Schaltplan**
 
-#### Eine Geheimschrift für Stromkreise
+##### Eine Geheimschrift für Stromkreise
 
 Einen Stromkreis zu zeichnen, ist mühsam. Darum gibt es Schaltzeichen. Das sind vereinfachte Zeichen für Bauteile. Auf der ganzen Welt versteht man sie gleich.
 
@@ -1083,7 +1095,11 @@ Fächer: Schaltplan / Bild von der Werkbank
 
 **Richtig:**
 
-- Bauaufgabe: Schaltplan nachbauen: zwei Lämpchen hintereinander
+- Bauaufgabe „Schaltplan nachbauen: zwei Lämpchen hintereinander“ (schaltplan-2)
+
+- Aufgabentext für das Kind: Baue diesen Schaltplan nach: zwei Lämpchen hintereinander.
+
+- Tipp für das Kind: Schau dir den Schaltplan genau an. Jedes Schaltzeichen ist ein Teil von der Werkbank. Jede Linie ist ein Kabel. Die Lämpchen hängen hintereinander in einem Kreis.
 
 **Erklärung:** Du liest den Schaltplan und baust jedes Schaltzeichen als Bauteil nach. Jede Linie wird ein Kabel.
 
@@ -1093,7 +1109,7 @@ Fächer: Schaltplan / Bild von der Werkbank
 
 **Reihen- und Parallelschaltung**
 
-#### Zwei Lämpchen, zwei Möglichkeiten
+##### Zwei Lämpchen, zwei Möglichkeiten
 
 Du kannst zwei Lämpchen an eine Batterie anschließen. Es gibt zwei Arten, das zu tun. Sie verhalten sich ganz verschieden.
 
@@ -1255,7 +1271,7 @@ Auswahl: Reihenschaltung, alle, Parallelschaltung, Batterie
 
 **Richtig:**
 
-- Die Stelle mit dem Fehler.
+- Richtige Stelle im Bild (laut Erklärung): Das rechte Lämpchen hat nur ein Kabel, es hat keinen Weg zurück zum Minuspol.
 
 **Erklärung:** Das rechte Lämpchen hat nur ein Kabel, es hat keinen Weg zurück zum Minuspol. Darum ist sein Kreis offen.
 
@@ -1265,7 +1281,11 @@ Auswahl: Reihenschaltung, alle, Parallelschaltung, Batterie
 
 **Richtig:**
 
-- Bauaufgabe: Reihenschaltung
+- Bauaufgabe „Reihenschaltung“ (schaltungen-1)
+
+- Aufgabentext für das Kind: Baue eine Reihenschaltung mit zwei Lämpchen. Dreh dann ein Lämpchen heraus. Was passiert?
+
+- Tipp für das Kind: Bei der Reihenschaltung hängen die Lämpchen hintereinander in einem Kreis. Tippe auf ein Lämpchen, dann dreht es sich heraus.
 
 **Erklärung:** Du siehst: In der Reihenschaltung gehen beide Lämpchen aus, weil der einzige Weg unterbrochen ist.
 
@@ -1275,7 +1295,11 @@ Auswahl: Reihenschaltung, alle, Parallelschaltung, Batterie
 
 **Richtig:**
 
-- Bauaufgabe: Parallelschaltung
+- Bauaufgabe „Parallelschaltung“ (schaltungen-2)
+
+- Aufgabentext für das Kind: Baue eine Parallelschaltung mit zwei Lämpchen. Dreh dann ein Lämpchen heraus. Was passiert?
+
+- Tipp für das Kind: Bei der Parallelschaltung hat jedes Lämpchen seinen eigenen Weg zur Batterie. Der Strom teilt sich auf.
 
 **Erklärung:** Du siehst: In der Parallelschaltung leuchtet das andere Lämpchen weiter, weil es seinen eigenen Weg hat.
 
@@ -1285,7 +1309,7 @@ Auswahl: Reihenschaltung, alle, Parallelschaltung, Batterie
 
 **Gefahren durch Strom**
 
-#### Batterie und Steckdose
+##### Batterie und Steckdose
 
 Mit der Flachbatterie (4,5 V) kannst du in Ruhe experimentieren. Sie ist ungefährlich. Der Strom aus der Steckdose ist ganz anders.
 
@@ -1492,7 +1516,7 @@ Auswahl: Batterie, Steckdose, Wolke, Schnur
 
 **Richtig:**
 
-- Die Stelle mit dem Fehler.
+- Richtige Stelle im Bild (laut Erklärung): Das Kabel unter dem Lämpchen verbindet beide Anschlüsse.
 
 **Erklärung:** Das Kabel unter dem Lämpchen verbindet beide Anschlüsse. So fließt der Strom am Lämpchen vorbei.
 
@@ -1528,7 +1552,11 @@ Auswahl: Batterie, Steckdose, Wolke, Schnur
 
 **Richtig:**
 
-- Bauaufgabe: Kurzschluss auf der Werkbank
+- Bauaufgabe „Kurzschluss auf der Werkbank“ (gefahren-1)
+
+- Aufgabentext für das Kind: Mach einen Kurzschluss. Hier auf der Werkbank ist das ungefährlich! Was passiert mit der Batterie?
+
+- Tipp für das Kind: Verbinde den Pluspol mit einem Kabel direkt mit dem Minuspol. Der Strom nimmt dann die Abkürzung.
 
 **Erklärung:** Der Strom fließt mit einem Kabel direkt von Pol zu Pol. Das ist ein Kurzschluss.
 
@@ -1538,7 +1566,11 @@ Auswahl: Batterie, Steckdose, Wolke, Schnur
 
 **Richtig:**
 
-- Bauaufgabe: Repariere: Lämpchen bleibt dunkel
+- Bauaufgabe „Repariere: Lämpchen bleibt dunkel“ (gefahren-2)
+
+- Aufgabentext für das Kind: Hier stimmt etwas nicht: Das Lämpchen leuchtet nicht und die Batterie wird heiß. Repariere es!
+
+- Tipp für das Kind: Ein Kabel nimmt eine Abkürzung am Lämpchen vorbei. Halte das Kabel lange gedrückt, dann kannst du es wegwerfen.
 
 **Erklärung:** Ein Kabel nimmt eine Abkürzung am Lämpchen vorbei. Ohne dieses Kabel fließt der Strom durch das Lämpchen.
 
@@ -1548,7 +1580,7 @@ Auswahl: Batterie, Steckdose, Wolke, Schnur
 
 **Strom im Alltag**
 
-#### Wo wir Strom nutzen
+##### Wo wir Strom nutzen
 
 Strom ist überall um uns herum. Er kann viele Dinge tun:
 

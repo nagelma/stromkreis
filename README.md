@@ -38,4 +38,12 @@ Alle Texte der App liegen im Ordner `src/content/`:
 
 **Einen Begriff ändern:** Die Datei des Themas in `src/content/lessons/` oder `src/content/questions/` mit einem Texteditor öffnen, das Wort in den Anführungszeichen ändern und speichern. Kommt der Begriff an mehreren Stellen vor, ihn in allen Dateien suchen und überall ändern.
 
-**Danach prüfen:** `npm test` ausführen. Die Tests prüfen, ob alles noch zusammenpasst: genug Fragen pro Thema, keine doppelten Fragen, richtige Antworten, die zur Schaltung passen. Meldet ein Test einen Fehler, steht dort, welche Frage oder Seite gemeint ist. Danach den Export noch einmal ausführen, wenn man die Texte wieder durchlesen möchte.
+**Danach prüfen:** Dafür braucht der Computer einmalig das Programm [Node.js](https://nodejs.org) (die empfohlene Version installieren). Dann so vorgehen:
+
+1. Den Projektordner öffnen und dort ein Terminal starten (Windows: im Ordner in die Adresszeile `cmd` tippen und Enter drücken; Mac: Rechtsklick auf den Ordner, „Neues Terminal beim Ordner“).
+2. Beim allerersten Mal `npm install` eintippen und Enter drücken. Das lädt die nötigen Teile und muss nur einmal sein.
+3. `npm test` eintippen und Enter drücken. Nach wenigen Sekunden steht das Ergebnis da.
+
+Die Tests prüfen, ob alles noch zusammenpasst: genug Fragen pro Thema, keine doppelten Fragen, richtige Antworten, die zur Schaltung passen. Alles in Ordnung sieht so aus: Die Zeile `Test Files` zeigt zum Beispiel `20 passed` und es steht nichts in Rot (`failed`) da. Ist etwas kaputt, steht oben `FAIL` mit dem Namen des Tests und dem Grund, zum Beispiel was erwartet wurde und was stattdessen gefunden wurde. Bei manchen Prüfungen steht dabei auch die Kennung der Frage, zum Beispiel `stromkreis-07`; bei anderen nur der Name des Themas oder des Tests. Die Kennung jeder Frage steht auch in `docs/inhalte-zur-durchsicht.md`, so findet man sie wieder. Rote Meldungen kann man jemandem zeigen, der sich mit der App auskennt.
+
+Zum erneuten Durchlesen danach `npm run content:export` ausführen.
