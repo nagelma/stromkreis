@@ -105,3 +105,22 @@ test('correctAnswerLines beschreibt die richtige Antwort', () => {
   expect(correctAnswerLines({ ...base, type: 'truefalse', correct: false })).toEqual(['Stimmt nicht.'])
   expect(correctAnswerLines({ ...base, type: 'cloze', text: '{1} und {0}', choices: ['a', 'b'], answers: ['a', 'b'] })).toEqual(['b und a'])
 })
+
+test('SortQ: nach einem Ziehen wird der nächste echte Tipp nicht verschluckt', async () => {
+  const q: Question = {
+    ...base, type: 'sort', buckets: ['Leiter', 'Nichtleiter'],
+    items: [{ label: 'Nagel', bucket: 0 }, { label: 'Holz', bucket: 1 }],
+  }
+  render(SortQ, { item: { q }, onanswer: () => {} })
+  const basket = screen.getByRole('group', { name: 'Leiter' })
+  document.elementFromPoint = () => basket
+  const nagel = screen.getByRole('button', { name: 'Nagel' })
+  await fireEvent.pointerDown(nagel, { clientX: 0, clientY: 0, isPrimary: true, pointerId: 1 })
+  await fireEvent.pointerMove(nagel, { clientX: 60, clientY: 60, isPrimary: true, pointerId: 1 })
+  await fireEvent.pointerUp(nagel, { clientX: 60, clientY: 60, isPrimary: true, pointerId: 1 })
+  await new Promise(r => setTimeout(r, 0))
+  // Nagel liegt jetzt im Korb; der Knopf wurde ersetzt, es kam kein click. Ein Tipp auf Holz muss zählen.
+  const holz = screen.getByRole('button', { name: 'Holz' })
+  await fireEvent.click(holz)
+  expect(holz).toHaveAttribute('aria-pressed', 'true')
+})

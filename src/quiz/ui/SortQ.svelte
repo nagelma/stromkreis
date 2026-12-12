@@ -49,7 +49,9 @@
     const d = drag
     drag = null
     if (!d?.moved) return
+    // Das click-Ereignis nach dem Ziehen unterdrücken; wurde der Knopf versetzt, kommt keins, daher das Flag wieder löschen.
     skipClick = true
+    setTimeout(() => (skipClick = false), 0)
     const el = document.elementFromPoint?.(e.clientX, e.clientY)?.closest('[data-bucket]')
     const b = el?.getAttribute('data-bucket')
     if (b === '0' || b === '1') put(d.i, Number(b) as 0 | 1)
