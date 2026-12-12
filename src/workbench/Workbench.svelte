@@ -4,7 +4,7 @@
   import { simulate } from '../sim/simulate'
   import type { Circuit, MaterialId, Part, TerminalRef } from '../sim/types'
   import { addPart, addWire, movePart, removePart, removeWire, rotatePart, toggleLamp, toggleSwitch } from './editor'
-  import { BOARD, TERMINAL_HIT_RADIUS, hitPart, hitTerminal, terminalPosition, wirePath, type Point } from './geometry'
+  import { BOARD, TERMINAL_HIT_RADIUS, freeSpot, hitPart, hitTerminal, terminalPosition, wirePath, type Point } from './geometry'
   import { createGestures, TAP_SLOP_CSS, type GestureAction, type PaletteItem, type Target } from './gestures'
   import { dropWireStep, sameRef, tapTerminalStep, type WireStep } from './wiring'
   import CurrentDots from './CurrentDots.svelte'
@@ -104,12 +104,6 @@
     x: clamp(pt.x, MARGIN, BOARD.width - MARGIN), y: clamp(pt.y, MARGIN, BOARD.height - MARGIN),
   })
 
-  function freeSpot(): Point {
-    // neben die Mitte, damit angetippte Teile nicht genau übereinander liegen
-    const n = circuit.parts.length
-    return clampToBoard({ x: 600 + ((n % 5) - 2) * 60, y: 380 + ((Math.floor(n / 5) % 3) - 1) * 60 })
-  }
-
   function applyWireStep(step: WireStep) {
     selected = step.selected
     if (step.connect) onchange(addWire(circuit, step.connect[0], step.connect[1]).circuit)
@@ -143,13 +137,9 @@
         const d = drag
         drag = null
         if (readonlyLayout || !d || d.id !== a.id) return
-        if (a.overPalette) {
-          if (selected?.partId === a.id) selected = null
-          onchange(removePart(circuit, a.id))
-        } else {
-          const pt = clampToBoard({ x: a.x + d.dx, y: a.y + d.dy })
-          onchange(movePart(circuit, a.id, pt.x, pt.y))
-        }
+        // Auch über der Leiste wird nichts gelöscht (nur über den Papierkorb nach langem Druck): Das Teil bleibt am Rand liegen.
+        const pt = clampToBoard({ x: a.x + d.dx, y: a.y + d.dy })
+        onchange(movePart(circuit, a.id, pt.x, pt.y))
         return
       }
       case 'spawnFromPalette': {
@@ -163,7 +153,7 @@
       }
       case 'tapPalette': {
         if (readonlyLayout) return
-        const pt = freeSpot()
+        const pt = clampToBoard(freeSpot(circuit))
         onchange(addPart(circuit, a.item.kind, pt.x, pt.y, { material: a.item.material }).circuit)
         boxOpen = false
         return

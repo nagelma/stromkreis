@@ -77,3 +77,28 @@ export function wirePath(from: Point, to: Point): string {
   const c2 = { x: from.x + dx * 0.75, y: from.y + dy * 0.75 + sag };
   return `M ${r1(from.x)} ${r1(from.y)} C ${r1(c1.x)} ${r1(c1.y)}, ${r1(c2.x)} ${r1(c2.y)}, ${r1(to.x)} ${r1(to.y)}`;
 }
+
+/** Mindestabstand zwischen den Mitten eines neuen und eines vorhandenen Teils */
+export const FREE_SPOT_DISTANCE = 180;
+const SPOT_STEP = 20;
+const SPOT_MARGIN = 100;
+const SPOT_CENTER: Point = { x: 600, y: 380 };
+
+// Rasterpunkte auf der Werkbank, die mittigsten zuerst
+const SPOT_CANDIDATES: Point[] = (() => {
+  const pts: Point[] = [];
+  for (let x = SPOT_MARGIN; x <= BOARD.width - SPOT_MARGIN; x += SPOT_STEP) {
+    for (let y = SPOT_MARGIN; y <= BOARD.height - SPOT_MARGIN; y += SPOT_STEP) pts.push({ x, y });
+  }
+  const dist = (p: Point) => Math.hypot(p.x - SPOT_CENTER.x, p.y - SPOT_CENTER.y);
+  return pts.sort((a, b) => dist(a) - dist(b));
+})();
+
+/** Freier Platz für ein angetipptes Teil: möglichst mittig, aber nicht auf einem anderen Teil. */
+export function freeSpot(c: Circuit): Point {
+  const free = SPOT_CANDIDATES.find(pt => c.parts.every(p => Math.hypot(p.x - pt.x, p.y - pt.y) >= FREE_SPOT_DISTANCE));
+  if (free) return { ...free };
+  // Werkbank ist voll: wie früher neben die Mitte
+  const n = c.parts.length;
+  return { x: 600 + ((n % 5) - 2) * 60, y: 380 + ((Math.floor(n / 5) % 3) - 1) * 60 };
+}

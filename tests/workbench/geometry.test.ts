@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { addPart, rotatePart } from '../../src/workbench/editor';
 import {
-  BOARD, TERMINAL_HIT_RADIUS, hitPart, hitTerminal, terminalPosition, wirePath,
+  BOARD, FREE_SPOT_DISTANCE, TERMINAL_HIT_RADIUS, freeSpot, hitPart, hitTerminal, terminalPosition, wirePath,
 } from '../../src/workbench/geometry';
 import type { Circuit, PartKind } from '../../src/sim/types';
 
@@ -105,5 +105,33 @@ describe('wirePath', () => {
   });
   test('gleicher Start und Ende ergibt keinen NaN', () => {
     expect(wirePath({ x: 5, y: 5 }, { x: 5, y: 5 })).not.toMatch(/NaN/);
+  });
+});
+
+describe('freeSpot', () => {
+  const far = (c: Circuit, pt: { x: number; y: number }) => c.parts.every(p => Math.hypot(p.x - pt.x, p.y - pt.y) >= FREE_SPOT_DISTANCE);
+
+  test('leere Werkbank: nahe der Mitte', () => {
+    const pt = freeSpot(empty);
+    expect(Math.abs(pt.x - BOARD.width / 2)).toBeLessThan(150);
+    expect(Math.abs(pt.y - BOARD.height / 2)).toBeLessThan(150);
+  });
+
+  test('zehn Teile nacheinander: keins liegt auf einem anderen', () => {
+    let c = empty;
+    for (let i = 0; i < 10; i++) {
+      const pt = freeSpot(c);
+      expect(far(c, pt)).toBe(true);
+      expect(pt.x).toBeGreaterThanOrEqual(70); expect(pt.x).toBeLessThanOrEqual(BOARD.width - 70);
+      expect(pt.y).toBeGreaterThanOrEqual(70); expect(pt.y).toBeLessThanOrEqual(BOARD.height - 70);
+      c = addPart(c, 'lamp', pt.x, pt.y).circuit;
+    }
+  });
+
+  test('nach dem Löschen landet das neue Teil nicht auf einem vorhandenen', () => {
+    let c = empty;
+    for (let i = 0; i < 3; i++) { const pt = freeSpot(c); c = addPart(c, 'lamp', pt.x, pt.y).circuit; }
+    c = { ...c, parts: c.parts.slice(1) };
+    expect(far(c, freeSpot(c))).toBe(true);
   });
 });

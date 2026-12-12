@@ -137,7 +137,7 @@ test('Antippen eines Leisten-Teils meldet tapPalette, kein Teil entsteht', () =>
   expect(emitted).toEqual([{ type: 'tapPalette', item }]);
 });
 
-test('Teil zurück auf die Leiste ziehen meldet overPalette (Workbench entfernt es dann)', () => {
+test('Teil zurück auf die Leiste ziehen meldet overPalette (Workbench legt es nur an den Rand, löscht nicht)', () => {
   g.down(1, P, { kind: 'part', id: 'B1' });
   g.move(1, { x: 200, y: 850 }, true);
   g.up(1, { x: 200, y: 860 }, true);
