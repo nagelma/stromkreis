@@ -8,6 +8,7 @@
   import { createGestures, type GestureAction, type PaletteItem, type Target } from './gestures'
   import CurrentDots from './CurrentDots.svelte'
   import Palette from './Palette.svelte'
+  import Schematic from '../schematic/Schematic.svelte'
   import ShortWarning from './ShortWarning.svelte'
   import WirePath from './WirePath.svelte'
   import Battery from './parts/Battery.svelte'
@@ -22,11 +23,14 @@
     readonlyLayout?: boolean
   } = $props()
 
+  /** Ansicht: Bild der Werkbank oder Schaltplan (nur Oberfläche, wird nicht gespeichert) */
+  let mode = $state<'bild' | 'schaltplan'>('bild')
+
   const ALL_ITEMS: PaletteItem[] = [
     { kind: 'battery' }, { kind: 'lamp' }, { kind: 'switch' },
     ...(Object.keys(MATERIALS) as MaterialId[]).map(material => ({ kind: 'object' as const, material })),
   ]
-  const paletteItems = $derived(readonlyLayout ? [] : palette === 'all' ? ALL_ITEMS : palette)
+  const paletteItems = $derived(readonlyLayout || mode === 'schaltplan' ? [] : palette === 'all' ? ALL_ITEMS : palette)
   const WIRE_COLORS = ['#d62839', '#2b6cb0', '#2f9e44', '#f08c00', '#7b3fa0']
   const MARGIN = 70
   const TERMINALS = [0, 1] as const
@@ -250,6 +254,11 @@
     if (menu?.kind === 'part') onchange(rotatePart(circuit, menu.id))
   }
 
+  function setMode(m: 'bild' | 'schaltplan') {
+    mode = m
+    selected = null; menu = null; boxOpen = false; drag = null; wireDrag = null
+  }
+
   // Teile/Kabel, die es nicht mehr gibt (z. B. nach „Alles abräumen“), aus der Auswahl nehmen
   $effect(() => {
     if (selected && !circuit.parts.some(p => p.id === selected!.partId)) selected = null
@@ -261,11 +270,18 @@
     reduced = !!mq?.matches
     const onMq = () => { reduced = !!mq?.matches }
     mq?.addEventListener?.('change', onMq)
-    const measure = () => { if (svg) scale = Math.max(0.1, svg.getBoundingClientRect().width / BOARD.width) }
+    return () => { mq?.removeEventListener?.('change', onMq) }
+  })
+
+  // Die Bild-Ansicht verschwindet im Schaltplan und kommt wieder: Größe jedes Mal neu messen
+  $effect(() => {
+    const el = svg
+    if (!el) return
+    const measure = () => { scale = Math.max(0.1, el.getBoundingClientRect().width / BOARD.width) }
     measure()
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
-    if (svg) ro?.observe(svg)
-    return () => { mq?.removeEventListener?.('change', onMq); ro?.disconnect() }
+    ro?.observe(el)
+    return () => ro?.disconnect()
   })
 
   const isShort = (p: Part) => sim.shortBatteries.includes(p.id)
@@ -277,6 +293,20 @@
 <div class="workbench" bind:this={root}
   onpointermove={onMove} onpointerup={onUp} onpointercancel={onCancel} onlostpointercapture={onCancel}
   oncontextmenu={e => e.preventDefault()}>
+  <div class="modes" role="group" aria-label="Ansicht">
+    <button type="button" class="mode" aria-pressed={mode === 'bild'} onclick={() => setMode('bild')}>🖼 Bild</button>
+    <button type="button" class="mode" aria-pressed={mode === 'schaltplan'} onclick={() => setMode('schaltplan')}>⚡ Schaltplan</button>
+  </div>
+
+  {#if mode === 'schaltplan'}
+    <p class="hint">So zeichnet man den Stromkreis mit Schaltzeichen. Tippe auf den Schalter, um ihn zu schalten.</p>
+    <div class="board-wrap">
+      <Schematic {circuit} {sim} ontoggleSwitch={id => onchange(toggleSwitch(circuit, id))} />
+      {#if sim.short}
+        <div class="short" class:bottom={shortAtBottom}><ShortWarning /></div>
+      {/if}
+    </div>
+  {:else}
   <p class="hint">Tippe einen Anschluss an und dann einen zweiten – schon liegt ein Kabel.</p>
 
   <div class="board-wrap" class:dragging={!!drag}>
@@ -370,6 +400,7 @@
       <Palette items={paletteItems} onpick={onPick} bind:boxOpen />
     </div>
   {/if}
+  {/if}
 </div>
 
 <style>
@@ -378,6 +409,9 @@
     display: flex; flex-direction: column; align-items: center;
     user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   }
+  .modes { display: flex; margin-bottom: 0.5rem; border: 3px solid #8a5a2e; border-radius: 1.8rem; overflow: hidden; background: #fff8ec; }
+  .mode { min-height: 48px; min-width: 8.5rem; padding: 0 1.2rem; border: 0; background: transparent; font: inherit; font-weight: 700; color: #5a3a14; cursor: pointer; }
+  .mode[aria-pressed='true'] { background: #8a5a2e; color: #fff; }
   .hint { margin: 0 0 0.4rem; font-size: 0.85rem; font-weight: 700; color: #6b4a22; text-align: center; }
   .board-wrap {
     position: relative; z-index: 1;
