@@ -2,6 +2,7 @@
   import { router } from './lib/router.svelte'
   import Home from './pages/Home.svelte'
   import Placeholder from './pages/Placeholder.svelte'
+  import Build from './pages/Build.svelte'
 </script>
 
 {#if router.route.name === 'home'}
@@ -11,7 +12,7 @@
 {:else if router.route.name === 'lesson'}
   <Placeholder title="Lernseite" />
 {:else if router.route.name === 'build'}
-  <Placeholder title="Bauen" />
+  <Build />
 {:else if router.route.name === 'buildTask'}
   <Placeholder title="Bauaufgabe" />
 {:else if router.route.name === 'tests'}

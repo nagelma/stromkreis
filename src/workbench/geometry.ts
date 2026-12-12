@@ -36,14 +36,14 @@ export function terminalPosition(p: Part, t: 0 | 1): Point {
   return { x: p.x + r.x, y: p.y + r.y };
 }
 
-export function hitTerminal(c: Circuit, pt: Point): TerminalRef | null {
+export function hitTerminal(c: Circuit, pt: Point, radius = TERMINAL_HIT_RADIUS): TerminalRef | null {
   let best: TerminalRef | null = null;
   let bestDist = Infinity;
   for (const part of c.parts) {
     for (const t of [0, 1] as const) {
       const pos = terminalPosition(part, t);
       const d = Math.hypot(pos.x - pt.x, pos.y - pt.y);
-      if (d <= TERMINAL_HIT_RADIUS && d < bestDist) {
+      if (d <= radius && d < bestDist) {
         bestDist = d;
         best = { partId: part.id, terminal: t };
       }

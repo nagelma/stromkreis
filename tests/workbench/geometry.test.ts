@@ -66,6 +66,13 @@ describe('hitTerminal', () => {
   });
 
   test('leere Werkbank: null', () => expect(hitTerminal(empty, { x: 5, y: 5 })).toBeNull());
+
+  test('optionaler größerer Radius (kleine Bildschirme)', () => {
+    const c = single('battery');
+    const p = terminalPosition(c.parts[0], 0);
+    expect(hitTerminal(c, { x: p.x + 40, y: p.y }, 40)).toEqual({ partId: 'B1', terminal: 0 });
+    expect(hitTerminal(c, { x: p.x + 41, y: p.y }, 40)).toBeNull();
+  });
 });
 
 describe('hitPart', () => {
