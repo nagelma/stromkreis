@@ -1,0 +1,28 @@
+import type { Circuit } from '../sim/types'
+import type { TopicId } from '../content/topics'
+import type { IllustrationName } from '../content/illustrations/names'
+
+export type Illustration =
+  | { kind: 'circuit'; circuit: Circuit; view: 'bild' | 'schaltplan' }
+  | { kind: 'svg'; name: IllustrationName }
+
+interface Base { id: string; topic: TopicId; prompt: string; explain: string; image?: Illustration }
+
+export type Question =
+  | (Base & { type: 'choice'; options: { text?: string; image?: Illustration }[]; correct: number[] })
+  | (Base & { type: 'truefalse'; correct: boolean })
+  | (Base & { type: 'findError'; image: Illustration; hotspots: { id: string; x: number; y: number; r: number }[]; correct: string })
+  | (Base & { type: 'sort'; buckets: [string, string]; items: { label: string; image?: Illustration; bucket: 0 | 1 }[] })
+  | (Base & { type: 'match'; pairs: { left: Illustration | string; right: string }[] })
+  | (Base & { type: 'cloze'; text: string; choices: string[]; answers: string[] })
+  | (Base & { type: 'build'; taskId: string })
+
+export type Answer = number[] | boolean | string | string[] | Circuit
+
+export interface Prepared { q: Question; optionOrder?: number[]; itemOrder?: number[]; rightOrder?: number[] }
+
+export type QuizSpec = { kind: 'topic'; topic: TopicId } | { kind: 'probe' }
+
+export const TOPIC_QUIZ_SIZE = 6
+export const PROBE_SIZE = 14
+export const PROBE_TOPICS: TopicId[] = ['stromkreis', 'bauteile', 'leiter', 'schalter', 'schaltplan', 'schaltungen', 'gefahren']
