@@ -9,10 +9,10 @@ import { simulate } from '../../src/sim/simulate'
 import type { Illustration, Question } from '../../src/quiz/types'
 
 // Jeder Inhalts-Task trägt seine Themen hier ein; Task 14 entfernt den Filter.
-const CONTENT_DONE: TopicId[] = []
+const CONTENT_DONE: TopicId[] = ['stromkreis', 'bauteile']
 const ALL_DONE = CONTENT_DONE.length === TOPICS.length
 
-const NON_BUILD_TYPES = 3
+const MIN_TYPES = 3
 const inTopic = (t: TopicId) => QUESTIONS.filter(q => q.topic === t)
 
 test('fertige Themen: Lernseite und genug Fragen in mehreren Aufgabentypen', () => {
@@ -21,11 +21,24 @@ test('fertige Themen: Lernseite und genug Fragen in mehreren Aufgabentypen', () 
     const qs = inTopic(t)
     if (PROBE_TOPICS.includes(t)) {
       expect(qs.length, t).toBeGreaterThanOrEqual(9)
-      expect(new Set(qs.map(q => q.type)).size, t).toBeGreaterThanOrEqual(NON_BUILD_TYPES)
+      expect(new Set(qs.map(q => q.type)).size, t).toBeGreaterThanOrEqual(MIN_TYPES)
       expect(qs.filter(q => q.type === 'build').length, t).toBeLessThanOrEqual(2)
     } else {
       expect(qs.length, t).toBeGreaterThanOrEqual(5)   // Extra-Thema: kleinere Mindestzahl
     }
+  }
+})
+
+test('fertige Themen: Aufbau der Lernseite', () => {
+  for (const t of CONTENT_DONE) {
+    const l = lessonFor(t)
+    expect(l, t).toBeDefined()
+    if (!l) continue
+    expect(l.blocks.length, t).toBeGreaterThanOrEqual(4)
+    expect(l.blocks.length, t).toBeLessThanOrEqual(8)
+    expect(l.blocks.some(b => b.type === 'merke'), `${t}: Merke`).toBe(true)
+    expect(l.blocks.some(b => b.type === 'figure' || b.type === 'animation'), `${t}: Bild/Animation`).toBe(true)
+    for (const id of l.taskIds) expect(taskById(id), id).toBeDefined()
   }
 })
 
@@ -71,7 +84,7 @@ test('jede Frage ist in sich gültig', () => {
         for (const i of q.correct) expect(i >= 0 && i < q.options.length && Number.isInteger(i)).toBe(true)
         break
       case 'cloze': {
-        const gaps = (q.text.match(/\{n\}/g) ?? []).length
+        const gaps = (q.text.match(/\{\d+\}/g) ?? []).length
         expect(gaps).toBeGreaterThanOrEqual(1)
         expect(gaps).toBe(q.answers.length)
         for (const a of q.answers) expect(q.choices).toContain(a)
@@ -79,11 +92,10 @@ test('jede Frage ist in sich gültig', () => {
       }
       case 'findError':
         expect(q.hotspots.map(h => h.id)).toContain(q.correct)
-        if (q.image.kind === 'circuit') {
-          expect(q.image.view).toBe('bild')
-          for (const h of q.hotspots) {
-            expect(h.x >= 0 && h.x <= 1200 && h.y >= 0 && h.y <= 800).toBe(true)
-          }
+        if (q.image.kind === 'circuit') expect(q.image.view, q.id).toBe('bild')
+        for (const h of q.hotspots) {
+          expect(h.x >= 0 && h.x <= 1200 && h.y >= 0 && h.y <= 800, `${q.id}/${h.id}`).toBe(true)
+          expect(h.r, `${q.id}/${h.id}`).toBeGreaterThanOrEqual(60)
         }
         break
       case 'build':
@@ -105,7 +117,9 @@ test('Fragen mit Schaltungsbild und „leuchtet“: Antwort passt zur Simulation
     if (!q.simCheck) continue
     expect(q.image?.kind, q.id).toBe('circuit')
     if (q.image?.kind !== 'circuit') continue
-    const b = simulate(q.image.circuit).lampBrightness[q.simCheck.lamp] ?? 0
+    const { lamp } = q.simCheck
+    expect(q.image.circuit.parts.some(p => p.id === lamp && p.kind === 'lamp'), `${q.id}: Lampe ${lamp}`).toBe(true)
+    const b = simulate(q.image.circuit).lampBrightness[lamp] ?? 0
     expect(b > LIT_THRESHOLD, q.id).toBe(q.simCheck.lit)
   }
 })
@@ -116,13 +130,14 @@ function strings(v: unknown, out: string[] = []): string[] {
   else if (v && typeof v === 'object') for (const x of Object.values(v)) strings(x, out)
   return out
 }
-const FORBIDDEN = /\bOhm\b|Ampere|\bmA\b|\b\d+\s?A\b/
-const VOLT = /\d+(?:,\d+)?\s?V\b/g
+const FORBIDDEN = /\bOhm\b|ampere|\bmA\b|\b\d+\s?A\b/i
+const VOLT = /\d+(?:,\d+)?\s?V(?:olt)?\b/g
+const ALLOWED_VOLT = ['4,5 V', '230 V', '4,5 Volt', '230 Volt']
 
 test('keine verbotenen Zahlen/Einheiten in Texten', () => {
   for (const s of strings([LESSONS, QUESTIONS])) {
     expect(s, s).not.toMatch(FORBIDDEN)
-    for (const m of s.match(VOLT) ?? []) expect(['4,5 V', '230 V'], s).toContain(m.replace(/\s/g, ' '))
+    for (const m of s.match(VOLT) ?? []) expect(ALLOWED_VOLT, s).toContain(m.replace(/\s/g, ' '))
   }
 })
 
@@ -137,4 +152,8 @@ test('Prüfungen erkennen Fehler (Selbsttest der Prüfregeln)', () => {
   expect('Das sind 3 A.').toMatch(FORBIDDEN)
   expect('Nenn 4,5 V und 230 V'.match(VOLT)).toEqual(['4,5 V', '230 V'])
   expect('9 V'.match(VOLT)).toEqual(['9 V'])
+  expect('Eine 9 Volt Batterie'.match(VOLT)).toEqual(['9 Volt'])
+  expect('Nimm 4,5 Volt'.match(VOLT)).toEqual(['4,5 Volt'])
+  expect('Milliampere').toMatch(FORBIDDEN)
+  expect('Das Amperemeter').toMatch(FORBIDDEN)
 })

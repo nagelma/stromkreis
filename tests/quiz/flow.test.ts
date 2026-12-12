@@ -5,7 +5,10 @@ import Quiz, { lastResult } from '../../src/pages/Quiz.svelte'
 import Result from '../../src/pages/Result.svelte'
 import { tf } from './helpers'
 
-afterEach(() => { QUESTIONS.length = 0; lastResult.value = null })
+// Die Tests brauchen einen leeren Fragenbestand; der echte Bestand wird danach wiederhergestellt.
+const REAL = [...QUESTIONS]
+beforeEach(() => { QUESTIONS.length = 0 })
+afterEach(() => { QUESTIONS.length = 0; QUESTIONS.push(...REAL); lastResult.value = null })
 
 test('Quiz ohne Fragen zeigt freundlichen Hinweis und Zurück-Knopf', () => {
   render(Quiz, { spec: { kind: 'topic', topic: 'stromkreis' } })
