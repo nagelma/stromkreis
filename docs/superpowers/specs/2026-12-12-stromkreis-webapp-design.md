@@ -45,7 +45,7 @@ Erfolg heißt: Sie arbeitet gern damit, versteht nach dem Lernen und Bauen den S
 
 ## Lösungswege (gewählt: 1)
 
-1. **Eigene Web-App, installierbar (PWA), auf der Synology gehostet.** Werkbank, Lernseiten und Tests sind vollständig selbst gebaut. *Gewählt*, weil nur so die Werkbank kindgerecht wird und die App Bauaufgaben selbst prüfen kann. Kostet den meisten Aufwand.
+1. **Eigene Web-App, installierbar (PWA), auf GitHub Pages gehostet (zuerst war die Synology geplant).** Werkbank, Lernseiten und Tests sind vollständig selbst gebaut. *Gewählt*, weil nur so die Werkbank kindgerecht wird und die App Bauaufgaben selbst prüfen kann. Kostet den meisten Aufwand.
 2. Den PhET-Simulator „Stromkreis-Baukasten: Gleichstrom“ einbetten und nur Lernen und Tests selbst bauen. Abgelehnt: Er zeigt Messgeräte und Zahlen für ältere Kinder, sieht anders aus als der Rest der App, und Bauaufgaben lassen sich nicht prüfen.
 3. Eine einzelne HTML-Datei ohne Hosting. Abgelehnt: Auf Tablets nur umständlich zu öffnen, und der Fortschritt wird nicht zuverlässig gespeichert.
 
