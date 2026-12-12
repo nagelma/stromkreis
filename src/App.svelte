@@ -1,7 +1,8 @@
 <script lang="ts">
   import { router } from './lib/router.svelte'
   import Home from './pages/Home.svelte'
-  import Placeholder from './pages/Placeholder.svelte'
+  import LearnList from './pages/LearnList.svelte'
+  import Lesson from './pages/Lesson.svelte'
   import Build from './pages/Build.svelte'
   import BuildTask from './pages/BuildTask.svelte'
   import TestHome from './pages/TestHome.svelte'
@@ -12,9 +13,11 @@
 {#if router.route.name === 'home'}
   <Home />
 {:else if router.route.name === 'learn'}
-  <Placeholder title="Lernen" />
+  <LearnList />
 {:else if router.route.name === 'lesson'}
-  <Placeholder title="Lernseite" />
+  {#key router.route.topic}
+    <Lesson topic={router.route.topic} />
+  {/key}
 {:else if router.route.name === 'build'}
   <Build />
 {:else if router.route.name === 'buildTask'}

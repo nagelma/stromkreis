@@ -6,7 +6,11 @@ export type Illustration =
   | { kind: 'circuit'; circuit: Circuit; view: 'bild' | 'schaltplan' }
   | { kind: 'svg'; name: IllustrationName }
 
-interface Base { id: string; topic: TopicId; prompt: string; explain: string; image?: Illustration }
+interface Base {
+  id: string; topic: TopicId; prompt: string; explain: string; image?: Illustration
+  /** Nur für „Leuchtet das Lämpchen?“: Die Inhaltsprüfung vergleicht mit der Simulation des Bildes. */
+  simCheck?: { lamp: string; lit: boolean }
+}
 
 export type Question =
   | (Base & { type: 'choice'; options: { text?: string; image?: Illustration }[]; correct: number[] })

@@ -1,9 +1,10 @@
 import type { TopicId } from './topics'
 import type { Question } from '../quiz/types'
+import type { Lesson } from './lessons/types'
 
-/** Platzhalter: Task 10 ersetzt das durch die echten Lernseiten. */
-export interface Lesson { topic: TopicId; title: string }
+export type { Lesson, Block } from './lessons/types'
 
+// Die Inhalte der Themen kommen in den Inhalts-Tasks hierher.
 export const QUESTIONS: Question[] = []
 export const LESSONS: Lesson[] = []
 

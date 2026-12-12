@@ -1,5 +1,20 @@
 import type { Component } from 'svelte'
 import type { IllustrationName } from './names'
+import BatteriePole from './BatteriePole.svelte'
+import Fassung from './Fassung.svelte'
+import Gluehlampe from './Gluehlampe.svelte'
+import KabelAufbau from './KabelAufbau.svelte'
+import SchalterSelbstbau from './SchalterSelbstbau.svelte'
+import Steckdose from './Steckdose.svelte'
+import Warnschild from './Warnschild.svelte'
 
-/** Feste SVG-Bilder. Jedes Bild füllt eine Fläche im Verhältnis 3 : 2 (viewBox 0 0 1200 800, wie die Werkbank). */
-export const ILLUSTRATIONS: Partial<Record<IllustrationName, Component>> = {}
+/** Feste SVG-Bilder. Jedes Bild füllt eine Fläche im Verhältnis 3 : 2 (viewBox 0 0 600 400). */
+export const ILLUSTRATIONS: Record<IllustrationName, Component> = {
+  gluehlampe: Gluehlampe,
+  'batterie-pole': BatteriePole,
+  fassung: Fassung,
+  steckdose: Steckdose,
+  'schalter-selbstbau': SchalterSelbstbau,
+  'kabel-aufbau': KabelAufbau,
+  warnschild: Warnschild,
+}

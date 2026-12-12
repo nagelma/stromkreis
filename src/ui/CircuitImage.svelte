@@ -5,13 +5,18 @@
   import Schematic from '../schematic/Schematic.svelte'
   import { schematicCenter } from '../schematic/schematic'
   import { BOARD, terminalPosition, wirePath } from '../workbench/geometry'
+  import { CURRENT_VISIBLE } from '../sim/constants'
+  import { prefersReducedMotion } from '../lib/motion'
+  import CurrentDots from '../workbench/CurrentDots.svelte'
   import WirePath from '../workbench/WirePath.svelte'
   import Battery from '../workbench/parts/Battery.svelte'
   import Lamp from '../workbench/parts/Lamp.svelte'
   import Switch from '../workbench/parts/Switch.svelte'
   import TestObject from '../workbench/parts/TestObject.svelte'
 
-  let { circuit, view, width = 460 }: { circuit: Circuit; view: 'bild' | 'schaltplan'; width?: number } = $props()
+  // flow: in der Bild-Ansicht laufende Punkte (oder bei reduzierter Bewegung feste Pfeile) auf den Kabeln zeigen
+  let { circuit, view, width = 460, flow = false }: { circuit: Circuit; view: 'bild' | 'schaltplan'; width?: number; flow?: boolean } = $props()
+  const reduced = prefersReducedMotion()
 
   const WIRE_COLORS = ['#d62839', '#2b6cb0', '#2f9e44', '#f08c00', '#7b3fa0']
   const TERMINALS = [0, 1] as const
@@ -32,7 +37,7 @@
     const b = partById.get(w.b.partId)
     if (!a || !b) return []
     const n = Number(/\d+/.exec(w.id)?.[0] ?? 0)
-    return [{ id: w.id, d: wirePath(terminalPosition(a, w.a.terminal), terminalPosition(b, w.b.terminal)), color: WIRE_COLORS[n % WIRE_COLORS.length] }]
+    return [{ id: w.id, d: wirePath(terminalPosition(a, w.a.terminal), terminalPosition(b, w.b.terminal)), color: WIRE_COLORS[n % WIRE_COLORS.length], current: sim.wireCurrent[w.id] ?? 0 }]
   }))
 </script>
 
@@ -62,6 +67,11 @@
       {#each wires as w (w.id)}
         <WirePath id={w.id} d={w.d} color={w.color} />
       {/each}
+      {#if flow}
+        {#each wires as w (w.id)}
+          {#if Math.abs(w.current) > CURRENT_VISIBLE}<CurrentDots d={w.d} current={w.current} {reduced} />{/if}
+        {/each}
+      {/if}
       {#each circuit.parts as p (p.id)}
         {#each TERMINALS as t (t)}
           {@const pos = terminalPosition(p, t)}
