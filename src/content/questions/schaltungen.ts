@@ -91,7 +91,7 @@ export const schaltungenQuestions: Question[] = [
     pairs: [
       { left: 'Eine alte Lichterkette', right: 'Reihenschaltung' },
       { left: 'Die Lampen in einer Wohnung', right: 'Parallelschaltung' },
-      { left: 'Ein einziger Weg, der an einer Stelle unterbrochen ist', right: 'offener Stromkreis' },
+      { left: 'Ein Kabel ist nicht angeschlossen, das Lämpchen bleibt dunkel', right: 'Offener Stromkreis' },
     ],
     explain: 'Eine Lichterkette hat nur einen Weg. In der Wohnung hat jede Lampe ihren eigenen Weg, darum geht nicht alles aus.',
   },
