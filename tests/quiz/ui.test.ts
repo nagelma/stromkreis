@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/svelte'
+import { fireEvent, render, screen, within } from '@testing-library/svelte'
 import { nearestHotspot } from '../../src/quiz/hotspot'
 import { correctAnswerLines } from '../../src/quiz/answerText'
 import ChoiceQ from '../../src/quiz/ui/ChoiceQ.svelte'
@@ -127,4 +127,20 @@ test('SortQ: nach einem Ziehen wird der nächste echte Tipp nicht verschluckt', 
   const holz = screen.getByRole('button', { name: 'Holz' })
   await fireEvent.click(holz)
   expect(holz).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('SortQ: der ganze Korb nimmt den angetippten Gegenstand an; ein Gegenstand im Korb lässt sich wieder antippen', async () => {
+  const q: Question = {
+    ...base, type: 'sort', buckets: ['Leiter', 'Nichtleiter'],
+    items: [{ label: 'Nagel', bucket: 0 }, { label: 'Holz', bucket: 1 }],
+  }
+  render(SortQ, { item: { q }, onanswer: () => {} })
+  const basket = screen.getByRole('group', { name: 'Leiter' })
+  await fireEvent.click(screen.getByRole('button', { name: 'Nagel' }))
+  await fireEvent.click(basket.querySelector('ul')!)
+  const placed = within(basket).getByRole('button', { name: 'Nagel' })
+  await fireEvent.click(placed)
+  expect(within(basket).getByRole('button', { name: 'Nagel' })).toHaveAttribute('aria-pressed', 'true')
+  await fireEvent.click(screen.getByRole('group', { name: 'Nichtleiter' }))
+  expect(within(screen.getByRole('group', { name: 'Nichtleiter' })).getByRole('button', { name: 'Nagel' })).toBeInTheDocument()
 })

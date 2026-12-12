@@ -34,6 +34,11 @@
   function tapBucket(b: 0 | 1) {
     if (picked !== null) put(picked, b)
   }
+  // Der ganze Korb ist Tippfläche; Tippen auf einen Gegenstand darin wählt nur diesen Gegenstand.
+  function tapBasket(e: MouseEvent, b: 0 | 1) {
+    if (e.target instanceof Element && e.target.closest('.thing')) return
+    tapBucket(b)
+  }
 
   // Ziehen: ab 10 px Bewegung folgt der Gegenstand dem Finger; beim Loslassen zählt der Korb darunter.
   function down(e: PointerEvent, i: number) {
@@ -80,8 +85,10 @@
     </ul>
     <div class="baskets">
       {#each [0, 1] as const as b (b)}
-        <div class="basket" data-bucket={b} role="group" aria-label={q.buckets[b]}>
-          <button type="button" class="q-opt bucket" onclick={() => tapBucket(b)}>{q.buckets[b]}</button>
+        <!-- Tastatur: der Knopf mit dem Korbnamen; sein Klick landet hier beim Korb. -->
+        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+        <div class="basket" data-bucket={b} role="group" aria-label={q.buckets[b]} onclick={e => tapBasket(e, b)}>
+          <button type="button" class="q-opt bucket">{q.buckets[b]}</button>
           <ul class="q-list">
             {#each order.filter(i => slots[i] === b) as i (i)}
               <li>
@@ -105,7 +112,7 @@
 <style>
   .pool { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); min-height: 3.5rem; }
   .baskets { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .basket { padding: 0.75rem; border-radius: 1.25rem; background: #f1e8d8; border: 3px dashed #8a5a2e; min-height: 8rem; }
+  .basket { cursor: pointer; padding: 0.75rem; border-radius: 1.25rem; background: #f1e8d8; border: 3px dashed #8a5a2e; min-height: 8rem; }
   .bucket { margin-bottom: 0.75rem; background: #fff8ec; }
   .thing { touch-action: none; user-select: none; -webkit-user-select: none; }
   .dragging { position: relative; z-index: 10; pointer-events: none; opacity: 0.85; }
