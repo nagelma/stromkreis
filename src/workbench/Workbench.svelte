@@ -5,7 +5,8 @@
   import type { Circuit, MaterialId, Part, TerminalRef } from '../sim/types'
   import { addPart, addWire, movePart, removePart, removeWire, rotatePart, toggleLamp, toggleSwitch } from './editor'
   import { BOARD, TERMINAL_HIT_RADIUS, hitPart, hitTerminal, terminalPosition, wirePath, type Point } from './geometry'
-  import { createGestures, type GestureAction, type PaletteItem, type Target } from './gestures'
+  import { createGestures, TAP_SLOP_CSS, type GestureAction, type PaletteItem, type Target } from './gestures'
+  import { dropWireStep, sameRef, tapTerminalStep, type WireStep } from './wiring'
   import CurrentDots from './CurrentDots.svelte'
   import Palette from './Palette.svelte'
   import Schematic from '../schematic/Schematic.svelte'
@@ -76,8 +77,6 @@
     }]
   }))
 
-  const sameRef = (a: TerminalRef | null, b: TerminalRef | null) => !!a && !!b && a.partId === b.partId && a.terminal === b.terminal
-
   const wireSnap = $derived.by(() => {
     if (!wireDrag) return null
     const hit = hitTerminal(view, wireDrag, hitR)
@@ -111,12 +110,15 @@
     return clampToBoard({ x: 600 + ((n % 5) - 2) * 60, y: 380 + ((Math.floor(n / 5) % 3) - 1) * 60 })
   }
 
+  function applyWireStep(step: WireStep) {
+    selected = step.selected
+    if (step.connect) onchange(addWire(circuit, step.connect[0], step.connect[1]).circuit)
+  }
+
   function onAction(a: GestureAction): string | void {
     switch (a.type) {
       case 'tapTerminal':
-        if (!selected) { selected = a.ref; return }
-        if (!sameRef(selected, a.ref)) onchange(addWire(circuit, selected, a.ref).circuit)
-        selected = null
+        applyWireStep(tapTerminalStep(selected, a.ref))
         return
       case 'tapEmpty':
         selected = null
@@ -172,19 +174,19 @@
         menu = { ...a.target, at: { ...downPt } }
         return
       case 'dragWire':
-        selected = null
+        // Auswahl bleibt bis zum Loslassen: Endet das Ziehen auf dem Start-Anschluss, war es ein Tippen.
         wireDrag = { from: a.from, x: a.x, y: a.y }
         return
       case 'dropWire': {
         const snap = hitTerminal(view, a, hitR)
         wireDrag = null
-        if (snap && !sameRef(snap, a.from)) onchange(addWire(circuit, a.from, snap).circuit)
+        applyWireStep(dropWireStep(selected, a.from, snap))
         return
       }
     }
   }
 
-  const gestures = createGestures(onAction)
+  const gestures = createGestures(onAction, undefined, () => TAP_SLOP_CSS / scale)
 
   function toBoard(e: PointerEvent): Point {
     const m = svg?.getScreenCTM()

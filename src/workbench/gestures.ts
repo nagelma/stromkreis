@@ -17,7 +17,8 @@ export type GestureAction =
   | { type: 'tapPalette'; item: PaletteItem }
   | { type: 'dragWire'; from: TerminalRef; x: number; y: number } | { type: 'dropWire'; from: TerminalRef; x: number; y: number };
 
-export const TAP_SLOP = 10;       // px
+export const TAP_SLOP = 10;       // Werkbank-Einheiten (Standard, wenn kein Maßstab bekannt ist)
+export const TAP_SLOP_CSS = 12;   // CSS-px: so weit darf ein Kinderfinger zittern, ohne dass aus Tippen Ziehen wird
 export const LONG_PRESS_MS = 600;
 
 type Timers = { set: typeof setTimeout; clear: typeof clearTimeout };
@@ -36,8 +37,9 @@ interface Active {
 /**
  * `emit` darf bei `spawnFromPalette` die ID des neu angelegten Teils zurückgeben;
  * nur dann folgen dragPart/dropPart für dieses Teil.
+ * `slop` liefert die Tipp-Toleranz in Werkbank-Einheiten (die Werkbank rechnet TAP_SLOP_CSS über ihren Maßstab um).
  */
-export function createGestures(emit: (a: GestureAction) => string | void, timers?: Timers) {
+export function createGestures(emit: (a: GestureAction) => string | void, timers?: Timers, slop: () => number = () => TAP_SLOP) {
   const set: Timers['set'] = timers?.set ?? (((fn: () => void, ms?: number) => setTimeout(fn, ms)) as Timers['set']);
   const clear: Timers['clear'] = timers?.clear ?? ((id?: ReturnType<typeof setTimeout>) => clearTimeout(id));
   let active: Active | null = null;
@@ -105,7 +107,7 @@ export function createGestures(emit: (a: GestureAction) => string | void, timers
       const a = active;
       if (!a || a.pointerId !== pointerId) return;
       if (a.mode === 'pending') {
-        if (Math.hypot(pt.x - a.start.x, pt.y - a.start.y) > TAP_SLOP) startDrag(a, pt);
+        if (Math.hypot(pt.x - a.start.x, pt.y - a.start.y) > slop()) startDrag(a, pt);
         return;
       }
       if (a.mode !== 'drag') return;

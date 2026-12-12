@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { createGestures, LONG_PRESS_MS, TAP_SLOP, type GestureAction } from '../../src/workbench/gestures';
+import { createGestures, LONG_PRESS_MS, TAP_SLOP, TAP_SLOP_CSS, type GestureAction } from '../../src/workbench/gestures';
 import type { TerminalRef } from '../../src/sim/types';
 
 const R: TerminalRef = { partId: 'B1', terminal: 0 };
@@ -234,5 +234,25 @@ describe('Zeiger-Buchhaltung für die Werkbank', () => {
       { type: 'dragPart', id: 'L1', x: 260, y: 200 },
       { type: 'dropPart', id: 'L1', x: 260, y: 200, overPalette: false },
     ]);
+  });
+});
+
+describe('Tipp-Toleranz in CSS-px', () => {
+  test('TAP_SLOP_CSS ist 12', () => {
+    expect(TAP_SLOP_CSS).toBe(12);
+  });
+
+  test('9 CSS-px Zittern bei Maßstab 0,6 bleibt ein Tippen, 20 CSS-px werden Ziehen', () => {
+    const scale = 0.6;
+    const out: GestureAction[] = [];
+    const h = createGestures(a => { out.push(a); }, undefined, () => TAP_SLOP_CSS / scale);
+    h.down(1, P, { kind: 'terminal', ref: R });
+    h.move(1, { x: P.x + 9 / scale, y: P.y }, false);
+    h.up(1, { x: P.x + 9 / scale, y: P.y }, false);
+    expect(out).toEqual([{ type: 'tapTerminal', ref: R }]);
+    out.length = 0;
+    h.down(1, P, { kind: 'part', id: 'S1' });
+    h.move(1, { x: P.x + 20 / scale, y: P.y }, false);
+    expect(out[0]?.type).toBe('dragPart');
   });
 });
