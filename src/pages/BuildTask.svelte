@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte'
   import { BUILD_TASKS, taskById } from '../content/tasks'
   import { TOPICS } from '../content/topics'
   import { hrefFor } from '../lib/router.svelte'
@@ -8,6 +9,7 @@
   import { hasRemovedLamp, REMOVED_LAMP_HINT } from '../tasks/checks'
   import type { CheckResult } from '../tasks/types'
   import CircuitImage from '../ui/CircuitImage.svelte'
+  import { prefersReducedMotion } from '../lib/motion'
   import Workbench from '../workbench/Workbench.svelte'
 
   let { taskId }: { taskId: string } = $props()
@@ -22,6 +24,14 @@
   let result = $state<CheckResult | null>(null)
   let showHint = $state(false)
   let celebrate = $state(0)
+  let resultEl = $state<HTMLElement>()
+  let hintEl = $state<HTMLElement>()
+
+  // Rückmeldung und Tipp stehen unter der Werkbank; auf dem Tablet quer wären sie sonst unsichtbar.
+  async function reveal(el: () => HTMLElement | undefined) {
+    await tick()
+    el()?.scrollIntoView?.({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  }
 
   const STARS = Array.from({ length: 22 }, (_, i) => ({
     left: (i * 37 + 11) % 100, delay: (i % 7) * 0.12, dur: 1.8 + (i % 5) * 0.25,
@@ -40,6 +50,12 @@
         progress.update(p => ({ ...p, tasksSolved: [...p.tasksSolved, task.id] }))
       }
     }
+    reveal(() => resultEl)
+  }
+
+  function toggleHint() {
+    showHint = !showHint
+    if (showHint) reveal(() => hintEl)
   }
 
   function restart() {
@@ -76,16 +92,16 @@
     <Workbench {circuit} onchange={c => { circuit = c; result = null }} palette={task.palette ?? 'all'} />
 
     <section class="actions">
-      <button type="button" class="btn" onclick={() => (showHint = !showHint)} aria-expanded={showHint}>💡 Tipp</button>
+      <button type="button" class="btn" onclick={toggleHint} aria-expanded={showHint}>💡 Tipp</button>
       <button type="button" class="btn" onclick={restart}>↺ Neu anfangen</button>
       <button type="button" class="btn primary" onclick={check}>✅ Fertig, prüfen!</button>
     </section>
 
     {#if showHint}
-      <p class="hint" role="note"><span aria-hidden="true">💡</span> {task.hint}</p>
+      <p class="hint" role="note" bind:this={hintEl}><span aria-hidden="true">💡</span> {task.hint}</p>
     {/if}
 
-    <div class="result" role="status" aria-live="polite">
+    <div class="result" role="status" aria-live="polite" bind:this={resultEl}>
       {#if result}
         <div class="msg" class:ok={result.ok}>
           <span class="icon" aria-hidden="true">{result.ok ? '🎉' : '🤔'}</span>
