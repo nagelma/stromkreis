@@ -1,5 +1,6 @@
 import type { Circuit } from '../../sim/types'
 import type { Question } from '../../quiz/types'
+import { terminalPosition } from '../../workbench/geometry'
 import { battery, lamp, wire } from '../tasks/parts'
 
 const closed: Circuit = {
@@ -68,7 +69,7 @@ export const stromkreisQuestions: Question[] = [
     id: 'stromkreis-08', topic: 'stromkreis', type: 'cloze',
     prompt: 'Setze die richtigen Wörter ein.',
     text: 'Der Strom fließt von der Batterie über Kabel zum {0} und zurück zur {1}. Dann ist der Stromkreis {2}.',
-    choices: ['Lämpchen', 'Batterie', 'geschlossen', 'offen', 'Schalter'],
+    choices: ['Lämpchen', 'Batterie', 'geschlossen', 'offen', 'Kabelhülle'],
     answers: ['Lämpchen', 'Batterie', 'geschlossen'],
     explain: 'Nur ein geschlossener Kreis lässt den Strom fließen. Bei einem offenen Stromkreis leuchtet nichts.',
   },
@@ -87,16 +88,15 @@ export const stromkreisQuestions: Question[] = [
   },
   {
     id: 'stromkreis-10', topic: 'stromkreis', type: 'findError',
-    prompt: 'Das Lämpchen leuchtet nicht. Wo ist der Fehler?',
+    prompt: 'Das Lämpchen leuchtet nicht. Welcher Anschluss der Batterie hat kein Kabel?',
     image: { kind: 'circuit', circuit: samePole, view: 'bild' },
-    // Anschlüsse der Batterie (260, 420): Pluspol (190, 420), Minuspol (330, 420)
     hotspots: [
-      { id: 'pluspol', x: 190, y: 420, r: 60 },
-      { id: 'minuspol', x: 330, y: 420, r: 60 },
+      { id: 'pluspol', ...terminalPosition(samePole.parts[0], 0), r: 60 },
+      { id: 'minuspol', ...terminalPosition(samePole.parts[0], 1), r: 60 },
       { id: 'lampe', x: 800, y: 300, r: 70 },
     ],
     correct: 'minuspol',
-    explain: 'Am Minuspol hängt kein Kabel. Das zweite Kabel muss zum Minuspol führen, nicht zum Pluspol.',
+    explain: 'Am Minuspol hängt kein Kabel. Beide Kabel liegen am Pluspol. Das zweite Kabel muss zum Minuspol führen.',
   },
   {
     id: 'stromkreis-11', topic: 'stromkreis', type: 'choice',
