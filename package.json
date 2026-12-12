@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "generate-pwa-assets": "pwa-assets-generator",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "content:export": "vite-node scripts/export-content.ts"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
@@ -23,6 +24,7 @@
     "svelte-check": "^4.7.8",
     "typescript": "~6.0.3",
     "vite": "^8.4.0",
+    "vite-node": "^6.0.0",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   },

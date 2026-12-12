@@ -14,7 +14,7 @@
   <circle cx="-26" r="5" class="contact" />
   <circle cx="26" r="5" class="contact" />
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <rect x="-34" y="-26" width="68" height="52" class="tap" role="button" tabindex="0"
+  <rect x="-44" y="-34" width="88" height="68" class="tap" role="button" tabindex="0"
     aria-label={closed ? 'Schalter, geschlossen. Antippen zum Öffnen' : 'Schalter, offen. Antippen zum Schließen'}
     aria-pressed={closed} onclick={ontoggle} {onkeydown} />
 </g>

@@ -24,3 +24,18 @@ Die Adresse auf dem Tablet öffnen und zum Home-Bildschirm hinzufügen:
 
 - iPad (Safari): Teilen → „Zum Home-Bildschirm“.
 - Android (Chrome): Menü → „App installieren“.
+
+## Inhalte prüfen und ändern
+
+Alle Texte der App liegen im Ordner `src/content/`:
+
+- `src/content/lessons/` – die Lernseiten, eine Datei pro Thema.
+- `src/content/questions/` – die Fragen für Kurztests und Probe-Training, eine Datei pro Thema.
+- `src/content/tasks/` – die Bauaufgaben.
+- `src/content/topics.ts` – die Liste der Themen und ihre Namen.
+
+**Zum Durchlesen:** Mit `npm run content:export` entsteht die Datei `docs/inhalte-zur-durchsicht.md`. Darin stehen alle Lernseiten und alle Fragen mit richtiger Antwort und Erklärung, nach Thema geordnet. Bilder und Schaltungen erscheinen nur als Platzhalter, zum Beispiel „[Bild: Schaltung]“. Die Datei bitte nicht bearbeiten, sie wird immer neu erzeugt.
+
+**Einen Begriff ändern:** Die Datei des Themas in `src/content/lessons/` oder `src/content/questions/` mit einem Texteditor öffnen, das Wort in den Anführungszeichen ändern und speichern. Kommt der Begriff an mehreren Stellen vor, ihn in allen Dateien suchen und überall ändern.
+
+**Danach prüfen:** `npm test` ausführen. Die Tests prüfen, ob alles noch zusammenpasst: genug Fragen pro Thema, keine doppelten Fragen, richtige Antworten, die zur Schaltung passen. Meldet ein Test einen Fehler, steht dort, welche Frage oder Seite gemeint ist. Danach den Export noch einmal ausführen, wenn man die Texte wieder durchlesen möchte.
