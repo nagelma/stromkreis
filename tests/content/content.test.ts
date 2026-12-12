@@ -8,15 +8,11 @@ import { LIT_THRESHOLD } from '../../src/sim/constants'
 import { simulate } from '../../src/sim/simulate'
 import type { Illustration, Question } from '../../src/quiz/types'
 
-// Jeder Inhalts-Task trägt seine Themen hier ein; Task 14 entfernt den Filter.
-const CONTENT_DONE: TopicId[] = ['stromkreis', 'bauteile', 'leiter', 'schalter', 'schaltplan', 'schaltungen']
-const ALL_DONE = CONTENT_DONE.length === TOPICS.length
-
 const MIN_TYPES = 3
 const inTopic = (t: TopicId) => QUESTIONS.filter(q => q.topic === t)
 
-test('fertige Themen: Lernseite und genug Fragen in mehreren Aufgabentypen', () => {
-  for (const t of CONTENT_DONE) {
+test('alle Themen: Lernseite und genug Fragen in mehreren Aufgabentypen', () => {
+  for (const { id: t } of TOPICS) {
     expect(lessonFor(t), t).toBeDefined()
     const qs = inTopic(t)
     if (PROBE_TOPICS.includes(t)) {
@@ -24,13 +20,13 @@ test('fertige Themen: Lernseite und genug Fragen in mehreren Aufgabentypen', () 
       expect(new Set(qs.map(q => q.type)).size, t).toBeGreaterThanOrEqual(MIN_TYPES)
       expect(qs.filter(q => q.type === 'build').length, t).toBeLessThanOrEqual(2)
     } else {
-      expect(qs.length, t).toBeGreaterThanOrEqual(5)   // Extra-Thema: kleinere Mindestzahl
+      expect(qs.length, t).toBeGreaterThanOrEqual(6)   // Extra-Thema (alltag): ein voller Kurztest
     }
   }
 })
 
-test('fertige Themen: Aufbau der Lernseite', () => {
-  for (const t of CONTENT_DONE) {
+test('alle Themen: Aufbau der Lernseite', () => {
+  for (const { id: t } of TOPICS) {
     const l = lessonFor(t)
     expect(l, t).toBeDefined()
     if (!l) continue
@@ -48,12 +44,12 @@ test('alle Illustrationen sind vorhanden', () => {
 })
 
 describe('Gesamtbestand', () => {
-  test.runIf(ALL_DONE)('insgesamt ≥ 63 Fragen; alle 7 Aufgabentypen kommen vor', () => {
+  test('insgesamt ≥ 63 Fragen; alle 7 Aufgabentypen kommen vor', () => {
     expect(QUESTIONS.length).toBeGreaterThanOrEqual(63)
     expect(new Set(QUESTIONS.map(q => q.type))).toEqual(
       new Set(['choice', 'truefalse', 'findError', 'sort', 'match', 'cloze', 'build']))
   })
-  test.runIf(ALL_DONE)('jedes Thema hat eine Lernseite', () => {
+  test('jedes Thema hat eine Lernseite', () => {
     for (const t of TOPICS) expect(lessonFor(t.id)).toBeDefined()
   })
 })
