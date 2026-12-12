@@ -20,6 +20,6 @@ export const gefahrenLesson: Lesson = {
     ] },
     { type: 'figure', image: { kind: 'svg', name: 'warnschild' }, caption: 'Das Warnschild mit dem Blitz heißt: Vorsicht, Gefahr durch Strom! Bleib weg.' },
     { type: 'p', text: 'Ein Kurzschluss entsteht, wenn der Strom am Lämpchen vorbei direkt von Pol zu Pol fließt. Er nimmt eine Abkürzung. Die Batterie wird heiß und ist schnell leer. An der Steckdose kann dabei Feuer entstehen.' },
-    { type: 'merke', text: 'Kurzschluss: Der Strom fließt direkt von Pol zu Pol. Die Sicherung schaltet dann den Strom ab.' },
+    { type: 'merke', text: 'Kurzschluss: Der Strom fließt direkt von Pol zu Pol. Im Haus schaltet dann die Sicherung den Strom ab.' },
   ],
 }

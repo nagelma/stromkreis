@@ -97,7 +97,7 @@ export const leiterQuestions: Question[] = [
   },
   {
     id: 'leiter-10', topic: 'leiter', type: 'findError',
-    prompt: 'Das Lämpchen bleibt dunkel. Welcher gelegte Gegenstand lässt keinen Strom durch?',
+    prompt: 'Das Lämpchen bleibt dunkel. Welcher Gegenstand lässt keinen Strom durch?',
     image: { kind: 'circuit', circuit: dreiGegenstaende, view: 'bild' },
     hotspots: [
       { id: 'nagel', label: 'Nagel', x: 400, y: 650, r: 70 },

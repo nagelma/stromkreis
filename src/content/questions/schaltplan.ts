@@ -170,4 +170,10 @@ export const schaltplanQuestions: Question[] = [
     prompt: 'Baue diesen Schaltplan nach: zwei Lämpchen hintereinander.',
     explain: 'Du liest den Schaltplan und baust jedes Schaltzeichen als Bauteil nach. Jede Linie wird ein Kabel.',
   },
+  {
+    id: 'schaltplan-15', topic: 'schaltplan', type: 'truefalse',
+    prompt: 'Beim Schaltzeichen der Batterie ist der lange Strich der Minuspol.',
+    correct: false,
+    explain: 'Beim Schaltzeichen ist der lange Strich der Pluspol. Bei der echten Flachbatterie ist es umgekehrt: Dort ist die kurze Lasche der Pluspol.',
+  },
 ]

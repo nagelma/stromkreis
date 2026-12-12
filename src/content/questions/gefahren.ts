@@ -142,7 +142,7 @@ export const gefahrenQuestions: Question[] = [
       { text: 'Sie macht das Licht heller.' },
     ],
     correct: [0],
-    explain: 'Die Sicherung schaltet den Strom ab. So kann nichts Schlimmes passieren.',
+    explain: 'Die Sicherung schaltet den Strom ab. So schützt sie vor Feuer. Strom aus der Steckdose bleibt trotzdem lebensgefährlich.',
   },
   {
     id: 'gefahren-15', topic: 'gefahren', type: 'build', taskId: 'gefahren-1',

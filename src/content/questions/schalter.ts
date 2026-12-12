@@ -103,8 +103,8 @@ export const schalterQuestions: Question[] = [
     prompt: 'Das Lämpchen bleibt dunkel. Welcher Schalter ist offen?',
     image: { kind: 'circuit', circuit: zweiSchalter, view: 'bild' },
     hotspots: [
-      { id: 's1', label: 'Schalter S1 (oben)', x: 480, y: 200, r: 70 },
-      { id: 's2', label: 'Schalter S2 (unten)', x: 700, y: 650, r: 70 },
+      { id: 's1', label: 'oberer Schalter', x: 480, y: 200, r: 70 },
+      { id: 's2', label: 'unterer Schalter', x: 700, y: 650, r: 70 },
       { id: 'lampe', label: 'Lämpchen', x: 850, y: 250, r: 70 },
     ],
     correct: 's2',

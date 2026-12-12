@@ -20,6 +20,6 @@ export const leiterLesson: Lesson = {
     { type: 'merke', text: 'Leiter lassen Strom durch: Metalle (Eisen, Kupfer, Aluminium, Münzen …) und Graphit (die Bleistiftmine). Dann leuchtet das Lämpchen.' },
     { type: 'merke', text: 'Nichtleiter (Isolatoren) lassen keinen Strom durch: Holz, Kunststoff, Glas, Gummi, Papier und Stoff. Dann bleibt das Lämpchen dunkel.' },
     { type: 'p', text: 'Nichtleiter sind sehr nützlich. Die Hülle um ein Kabel ist aus Kunststoff. Sie schützt uns, weil kein Strom durch sie fließt.' },
-    { type: 'merke', text: 'Wichtig: Wasser und dein Körper leiten den Strom aus der Steckdose. Fass deshalb nie mit nassen Händen an Elektrogeräte!' },
+    { type: 'merke', text: 'Wasser und dein Körper leiten den Strom aus der Steckdose. Fass deshalb nie mit nassen Händen an Elektrogeräte!' },
   ],
 }

@@ -1,7 +1,7 @@
 # Stromkreis-Werkstatt: Inhalte zur Durchsicht
 
 Diese Datei wird automatisch erzeugt (`npm run content:export`). Bitte hier nichts ändern, sondern in `src/content/…`.
-Themen: 8, Fragen: 99.
+Themen: 8, Fragen: 100.
 
 ## Thema: Der einfache Stromkreis
 
@@ -25,7 +25,7 @@ Der Strom braucht einen Hinweg und einen Rückweg. Ist der Kreis irgendwo unterb
 - Beide Kabel am selben Pol der Batterie: Der Kreis ist nicht geschlossen.
 - Beide Kabel an derselben Stelle des Lämpchens: Der Strom kommt nicht hindurch.
 
-> **Merke:** Kein Hinweg und Rückweg, kein Licht. Ein offener Stromkreis leuchtet nie.
+> **Merke:** Ohne Hinweg und Rückweg gibt es kein Licht. Ein offener Stromkreis leuchtet nie.
 
 ### Fragen (12)
 
@@ -205,7 +205,7 @@ Fächer: Es leuchtet / Es bleibt dunkel
 
 [Bild: batterie-pole] Die Flachbatterie (4,5 V) hat zwei Laschen: den Pluspol (+) und den Minuspol (−).
 
-> **Merke:** Bei der Flachbatterie ist die kurze Lasche der Pluspol und die lange Lasche der Minuspol.
+> **Merke:** Bei der Flachbatterie ist die kurze Lasche der Pluspol und die lange Lasche der Minuspol. Achtung: Beim Schaltzeichen der Batterie ist es umgekehrt. Dort ist der lange Strich der Pluspol.
 
 [Bild: gluehlampe] Das Glühlämpchen hat einen Glaskolben, einen Glühdraht, ein Gewinde und einen Fußkontakt.
 
@@ -423,7 +423,7 @@ Nicht jeder Gegenstand lässt Strom durch. Das kannst du mit einem Prüfstand te
 
 Nichtleiter sind sehr nützlich. Die Hülle um ein Kabel ist aus Kunststoff. Sie schützt uns, weil kein Strom durch sie fließt.
 
-> **Merke:** Wichtig: Wasser und dein Körper leiten den Strom aus der Steckdose. Fass deshalb nie mit nassen Händen an Elektrogeräte!
+> **Merke:** Wasser und dein Körper leiten den Strom aus der Steckdose. Fass deshalb nie mit nassen Händen an Elektrogeräte!
 
 ### Fragen (13)
 
@@ -567,7 +567,7 @@ Auswahl: Leiter, Nichtleiter, Lämpchen
 
 #### Frage 10 (leiter-10)
 
-**Frage (findError):** Das Lämpchen bleibt dunkel. Welcher gelegte Gegenstand lässt keinen Strom durch?
+**Frage (findError):** Das Lämpchen bleibt dunkel. Welcher Gegenstand lässt keinen Strom durch?
 
 [Bild: Schaltung]
 
@@ -787,7 +787,7 @@ Auswahl: Reißnägel, Büroklammer, an, aus, Papier
 
 **Richtig:**
 
-- Richtige Stelle im Bild: Schalter S2 (unten)
+- Richtige Stelle im Bild: unterer Schalter
 
 **Erklärung:** Der Schalter unten ist offen. Er unterbricht den Stromkreis. Der obere Schalter ist geschlossen.
 
@@ -859,13 +859,15 @@ Einen Stromkreis zu zeichnen, ist mühsam. Darum gibt es Schaltzeichen. Das sind
 
 > **Merke:** Batterie: ein langer dünner Strich (Pluspol, +) und ein kurzer dicker Strich (Minuspol, −). Lampe: ein Kreis mit einem Kreuz. Schalter: offen mit schräger Linie, geschlossen mit gerader Linie. Leitung: eine gerade Linie.
 
+> **Merke:** Achtung: Beim Schaltzeichen ist der lange Strich der Pluspol. Bei der echten Flachbatterie ist es umgekehrt: Dort ist die kurze Lasche der Pluspol.
+
 Einen Schaltplan zeichnest du mit dem Lineal. Die Linien laufen immer rechtwinklig, also nur waagrecht und senkrecht. So kann jeder den Plan gut lesen.
 
 [Bild: Schaltung] Derselbe Stromkreis als Bild von der Werkbank. Vergleiche mit dem Schaltplan: Jedes Bauteil hat sein Schaltzeichen.
 
 Probier es aus: Baue einen Schaltplan auf der Werkbank nach. Oder suche zu einem Bild den passenden Schaltplan.
 
-### Fragen (14)
+### Fragen (15)
 
 #### Frage 1 (schaltplan-01)
 
@@ -1103,6 +1105,16 @@ Fächer: Schaltplan / Bild von der Werkbank
 
 **Erklärung:** Du liest den Schaltplan und baust jedes Schaltzeichen als Bauteil nach. Jede Linie wird ein Kabel.
 
+#### Frage 15 (schaltplan-15)
+
+**Frage (truefalse):** Beim Schaltzeichen der Batterie ist der lange Strich der Minuspol.
+
+**Richtig:**
+
+- Stimmt nicht.
+
+**Erklärung:** Beim Schaltzeichen ist der lange Strich der Pluspol. Bei der echten Flachbatterie ist es umgekehrt: Dort ist die kurze Lasche der Pluspol.
+
 ## Thema: Reihen- und Parallelschaltung
 
 ### Lernseite
@@ -1328,7 +1340,7 @@ Mit der Flachbatterie (4,5 V) kannst du in Ruhe experimentieren. Sie ist ungefä
 
 Ein Kurzschluss entsteht, wenn der Strom am Lämpchen vorbei direkt von Pol zu Pol fließt. Er nimmt eine Abkürzung. Die Batterie wird heiß und ist schnell leer. An der Steckdose kann dabei Feuer entstehen.
 
-> **Merke:** Kurzschluss: Der Strom fließt direkt von Pol zu Pol. Die Sicherung schaltet dann den Strom ab.
+> **Merke:** Kurzschluss: Der Strom fließt direkt von Pol zu Pol. Im Haus schaltet dann die Sicherung den Strom ab.
 
 ### Fragen (16)
 
@@ -1544,7 +1556,7 @@ Auswahl: Batterie, Steckdose, Wolke, Schnur
 
 - Sie schaltet den Strom ab.
 
-**Erklärung:** Die Sicherung schaltet den Strom ab. So kann nichts Schlimmes passieren.
+**Erklärung:** Die Sicherung schaltet den Strom ab. So schützt sie vor Feuer. Strom aus der Steckdose bleibt trotzdem lebensgefährlich.
 
 #### Frage 15 (gefahren-15)
 

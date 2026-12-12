@@ -25,6 +25,6 @@ export const stromkreisLesson: Lesson = {
       'Beide Kabel am selben Pol der Batterie: Der Kreis ist nicht geschlossen.',
       'Beide Kabel an derselben Stelle des Lämpchens: Der Strom kommt nicht hindurch.',
     ] },
-    { type: 'merke', text: 'Kein Hinweg und Rückweg, kein Licht. Ein offener Stromkreis leuchtet nie.' },
+    { type: 'merke', text: 'Ohne Hinweg und Rückweg gibt es kein Licht. Ein offener Stromkreis leuchtet nie.' },
   ],
 }
