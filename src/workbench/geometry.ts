@@ -1,0 +1,79 @@
+import type { Circuit, Part, PartKind, TerminalRef } from '../sim/types';
+
+export interface Point { x: number; y: number }
+
+export const BOARD = { width: 1200, height: 800 };
+export const TERMINAL_HIT_RADIUS = 34;
+
+// Anschluss-Versatz bei Rotation 0 (Anschluss 0 links, Anschluss 1 rechts)
+const TERMINAL_OFFSET: Record<PartKind, { dx: number; dy: number }> = {
+  battery: { dx: 70, dy: 0 },
+  lamp: { dx: 50, dy: 55 },
+  switch: { dx: 60, dy: 0 },
+  object: { dx: 60, dy: 0 },
+};
+
+// halbe Breite/Höhe der Berührungsfläche bei Rotation 0
+const PART_HALF_SIZE: Record<PartKind, { w: number; h: number }> = {
+  battery: { w: 80, h: 45 },
+  lamp: { w: 60, h: 75 },
+  switch: { w: 70, h: 40 },
+  object: { w: 70, h: 35 },
+};
+
+function rotate(dx: number, dy: number, rotation: number): Point {
+  switch (rotation) {
+    case 90: return { x: -dy, y: dx };
+    case 180: return { x: -dx, y: -dy };
+    case 270: return { x: dy, y: -dx };
+    default: return { x: dx, y: dy };
+  }
+}
+
+export function terminalPosition(p: Part, t: 0 | 1): Point {
+  const o = TERMINAL_OFFSET[p.kind];
+  const r = rotate(t === 0 ? -o.dx : o.dx, o.dy, p.rotation);
+  return { x: p.x + r.x, y: p.y + r.y };
+}
+
+export function hitTerminal(c: Circuit, pt: Point): TerminalRef | null {
+  let best: TerminalRef | null = null;
+  let bestDist = Infinity;
+  for (const part of c.parts) {
+    for (const t of [0, 1] as const) {
+      const pos = terminalPosition(part, t);
+      const d = Math.hypot(pos.x - pt.x, pos.y - pt.y);
+      if (d <= TERMINAL_HIT_RADIUS && d < bestDist) {
+        bestDist = d;
+        best = { partId: part.id, terminal: t };
+      }
+    }
+  }
+  return best;
+}
+
+// Oberstes (zuletzt hinzugefügtes) Teil unter dem Punkt
+export function hitPart(c: Circuit, pt: Point): string | null {
+  for (let i = c.parts.length - 1; i >= 0; i--) {
+    const p = c.parts[i];
+    const half = PART_HALF_SIZE[p.kind];
+    const sideways = p.rotation === 90 || p.rotation === 270;
+    const hw = sideways ? half.h : half.w;
+    const hh = sideways ? half.w : half.h;
+    if (Math.abs(pt.x - p.x) <= hw && Math.abs(pt.y - p.y) <= hh) return p.id;
+  }
+  return null;
+}
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+// Geschwungener Kabelpfad: hängt in der Mitte leicht durch
+export function wirePath(from: Point, to: Point): string {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const dist = Math.hypot(dx, dy);
+  const sag = Math.min(80, 20 + dist * 0.25);
+  const c1 = { x: from.x + dx * 0.25, y: from.y + dy * 0.25 + sag };
+  const c2 = { x: from.x + dx * 0.75, y: from.y + dy * 0.75 + sag };
+  return `M ${r1(from.x)} ${r1(from.y)} C ${r1(c1.x)} ${r1(c1.y)}, ${r1(c2.x)} ${r1(c2.y)}, ${r1(to.x)} ${r1(to.y)}`;
+}
