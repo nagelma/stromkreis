@@ -30,11 +30,10 @@ function firstSentence(t: string): string {
   return t.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? t
 }
 
-/** Wie correctAnswerLines, aber ohne die allgemeinen Platzhalter bei „findError“ und „build“. */
+/** Wie correctAnswerLines, aber bei „build“ mit Aufgabentext und Tipp. */
 function exportAnswerLines(q: Question): string[] {
   if (q.type === 'findError') {
-    // Die Stellen im Bild haben keine Beschriftung; deshalb der erste Satz der Erklärung als Antwort.
-    return [`Richtige Stelle im Bild (laut Erklärung): ${firstSentence(q.explain)}`]
+    return correctAnswerLines(q)
   }
   if (q.type === 'build') {
     const t = taskById(q.taskId)

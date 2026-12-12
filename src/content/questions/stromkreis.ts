@@ -91,9 +91,9 @@ export const stromkreisQuestions: Question[] = [
     prompt: 'Das Lämpchen leuchtet nicht. Welcher Anschluss der Batterie hat kein Kabel?',
     image: { kind: 'circuit', circuit: samePole, view: 'bild' },
     hotspots: [
-      { id: 'pluspol', ...terminalPosition(samePole.parts[0], 0), r: 60 },
-      { id: 'minuspol', ...terminalPosition(samePole.parts[0], 1), r: 60 },
-      { id: 'lampe', x: 800, y: 300, r: 70 },
+      { id: 'pluspol', label: 'Pluspol der Batterie', ...terminalPosition(samePole.parts[0], 0), r: 60 },
+      { id: 'minuspol', label: 'Minuspol der Batterie', ...terminalPosition(samePole.parts[0], 1), r: 60 },
+      { id: 'lampe', label: 'Lämpchen', x: 800, y: 300, r: 70 },
     ],
     correct: 'minuspol',
     explain: 'Am Minuspol hängt kein Kabel. Beide Kabel liegen am Pluspol. Das zweite Kabel muss zum Minuspol führen.',

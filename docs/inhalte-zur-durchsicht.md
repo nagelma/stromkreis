@@ -159,7 +159,7 @@ Fächer: Es leuchtet / Es bleibt dunkel
 
 **Richtig:**
 
-- Richtige Stelle im Bild (laut Erklärung): Am Minuspol hängt kein Kabel.
+- Richtige Stelle im Bild: Minuspol der Batterie
 
 **Erklärung:** Am Minuspol hängt kein Kabel. Beide Kabel liegen am Pluspol. Das zweite Kabel muss zum Minuspol führen.
 
@@ -573,7 +573,7 @@ Auswahl: Leiter, Nichtleiter, Lämpchen
 
 **Richtig:**
 
-- Richtige Stelle im Bild (laut Erklärung): Nagel und Münze sind Metalle und leiten.
+- Richtige Stelle im Bild: Gummiband
 
 **Erklärung:** Nagel und Münze sind Metalle und leiten. Das Gummiband ist ein Nichtleiter. Es unterbricht den Kreis.
 
@@ -787,7 +787,7 @@ Auswahl: Reißnägel, Büroklammer, an, aus, Papier
 
 **Richtig:**
 
-- Richtige Stelle im Bild (laut Erklärung): Der Schalter unten ist offen.
+- Richtige Stelle im Bild: Schalter S2 (unten)
 
 **Erklärung:** Der Schalter unten ist offen. Er unterbricht den Stromkreis. Der obere Schalter ist geschlossen.
 
@@ -1271,7 +1271,7 @@ Auswahl: Reihenschaltung, alle, Parallelschaltung, Batterie
 
 **Richtig:**
 
-- Richtige Stelle im Bild (laut Erklärung): Das rechte Lämpchen hat nur ein Kabel, es hat keinen Weg zurück zum Minuspol.
+- Richtige Stelle im Bild: Rechtes Lämpchen: Kabel zurück zum Minuspol fehlt
 
 **Erklärung:** Das rechte Lämpchen hat nur ein Kabel, es hat keinen Weg zurück zum Minuspol. Darum ist sein Kreis offen.
 
@@ -1516,7 +1516,7 @@ Auswahl: Batterie, Steckdose, Wolke, Schnur
 
 **Richtig:**
 
-- Richtige Stelle im Bild (laut Erklärung): Das Kabel unter dem Lämpchen verbindet beide Anschlüsse.
+- Richtige Stelle im Bild: Kabel unter dem Lämpchen (die Abkürzung)
 
 **Erklärung:** Das Kabel unter dem Lämpchen verbindet beide Anschlüsse. So fließt der Strom am Lämpchen vorbei.
 

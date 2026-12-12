@@ -108,9 +108,9 @@ export const schaltungenQuestions: Question[] = [
     prompt: 'Die Lämpchen sollen parallel geschaltet sein. Das rechte Lämpchen bleibt dunkel. Wo fehlt ein Kabel?',
     image: { kind: 'circuit', circuit: parallelMitFehler, view: 'bild' },
     hotspots: [
-      { id: 'rechts-unten', x: 945, y: 450, r: 60 },
-      { id: 'batterie', x: 200, y: 400, r: 70 },
-      { id: 'lampe-links', x: 700, y: 400, r: 60 },
+      { id: 'rechts-unten', label: 'Rechtes Lämpchen: Kabel zurück zum Minuspol fehlt', x: 945, y: 450, r: 60 },
+      { id: 'batterie', label: 'Batterie', x: 200, y: 400, r: 70 },
+      { id: 'lampe-links', label: 'Linkes Lämpchen', x: 700, y: 400, r: 60 },
     ],
     correct: 'rechts-unten',
     explain: 'Das rechte Lämpchen hat nur ein Kabel, es hat keinen Weg zurück zum Minuspol. Darum ist sein Kreis offen.',

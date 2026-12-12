@@ -120,9 +120,9 @@ export const gefahrenQuestions: Question[] = [
     prompt: 'Das Lämpchen bleibt dunkel und die Batterie wird heiß. Wo nimmt der Strom die Abkürzung?',
     image: { kind: 'circuit', circuit: abkuerzung, view: 'bild' },
     hotspots: [
-      { id: 'abkuerzung', x: 860, y: 430, r: 60 },
-      { id: 'batterie', x: 260, y: 540, r: 60 },
-      { id: 'kabel', x: 560, y: 525, r: 60 },
+      { id: 'abkuerzung', label: 'Kabel unter dem Lämpchen (die Abkürzung)', x: 860, y: 430, r: 60 },
+      { id: 'batterie', label: 'Batterie', x: 260, y: 540, r: 60 },
+      { id: 'kabel', label: 'Kabel', x: 560, y: 525, r: 60 },
     ],
     correct: 'abkuerzung',
     explain: 'Das Kabel unter dem Lämpchen verbindet beide Anschlüsse. So fließt der Strom am Lämpchen vorbei.',

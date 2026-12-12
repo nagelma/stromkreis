@@ -153,3 +153,10 @@ test('Prüfungen erkennen Fehler (Selbsttest der Prüfregeln)', () => {
   expect('Milliampere').toMatch(FORBIDDEN)
   expect('Das Amperemeter').toMatch(FORBIDDEN)
 })
+
+test('findError: jede Stelle im Bild hat eine Beschriftung', () => {
+  for (const q of QUESTIONS) {
+    if (q.type !== 'findError') continue
+    for (const h of q.hotspots) expect(h.label?.trim(), `${q.id}/${h.id}`).toBeTruthy()
+  }
+})

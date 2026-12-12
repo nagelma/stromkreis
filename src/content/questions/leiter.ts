@@ -100,9 +100,9 @@ export const leiterQuestions: Question[] = [
     prompt: 'Das Lämpchen bleibt dunkel. Welcher gelegte Gegenstand lässt keinen Strom durch?',
     image: { kind: 'circuit', circuit: dreiGegenstaende, view: 'bild' },
     hotspots: [
-      { id: 'nagel', x: 400, y: 650, r: 70 },
-      { id: 'gummiband', x: 620, y: 650, r: 70 },
-      { id: 'muenze', x: 840, y: 650, r: 70 },
+      { id: 'nagel', label: 'Nagel', x: 400, y: 650, r: 70 },
+      { id: 'gummiband', label: 'Gummiband', x: 620, y: 650, r: 70 },
+      { id: 'muenze', label: 'Münze', x: 840, y: 650, r: 70 },
     ],
     correct: 'gummiband',
     explain: 'Nagel und Münze sind Metalle und leiten. Das Gummiband ist ein Nichtleiter. Es unterbricht den Kreis.',

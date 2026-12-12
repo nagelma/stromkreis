@@ -104,6 +104,10 @@ test('correctAnswerLines beschreibt die richtige Antwort', () => {
   expect(correctAnswerLines(choice([2, 0]))).toEqual(['Zwei', 'Null'])
   expect(correctAnswerLines({ ...base, type: 'truefalse', correct: false })).toEqual(['Stimmt nicht.'])
   expect(correctAnswerLines({ ...base, type: 'cloze', text: '{1} und {0}', choices: ['a', 'b'], answers: ['a', 'b'] })).toEqual(['b und a'])
+  const img = { kind: 'svg', name: 'gluehlampe' } as const
+  const fe = (label?: string): Question => ({ ...base, type: 'findError', image: img, hotspots: [{ id: 'a', label, x: 1, y: 1, r: 60 }], correct: 'a' })
+  expect(correctAnswerLines(fe('Gummiband'))).toEqual(['Richtige Stelle im Bild: Gummiband'])
+  expect(correctAnswerLines(fe())).toEqual(['Die Stelle mit dem Fehler.'])
 })
 
 test('SortQ: nach einem Ziehen wird der nächste echte Tipp nicht verschluckt', async () => {
