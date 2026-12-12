@@ -3,6 +3,7 @@
   import Home from './pages/Home.svelte'
   import Placeholder from './pages/Placeholder.svelte'
   import Build from './pages/Build.svelte'
+  import BuildTask from './pages/BuildTask.svelte'
 </script>
 
 {#if router.route.name === 'home'}
@@ -14,7 +15,9 @@
 {:else if router.route.name === 'build'}
   <Build />
 {:else if router.route.name === 'buildTask'}
-  <Placeholder title="Bauaufgabe" />
+  {#key router.route.taskId}
+    <BuildTask taskId={router.route.taskId} />
+  {/key}
 {:else if router.route.name === 'tests'}
   <Placeholder title="Testen" />
 {:else if router.route.name === 'quizTopic'}

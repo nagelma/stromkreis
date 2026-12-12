@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { BUILD_TASKS } from '../content/tasks'
+  import { TOPICS } from '../content/topics'
   import { hrefFor } from '../lib/router.svelte'
   import { progress } from '../progress/progress.svelte'
   import type { Circuit } from '../sim/types'
@@ -6,6 +8,8 @@
 
   const EMPTY: Circuit = { parts: [], wires: [] }
   const circuit = $derived(progress.value.workbench ?? EMPTY)
+  const groups = TOPICS.map(t => ({ topic: t, tasks: BUILD_TASKS.filter(b => b.topic === t.id) })).filter(g => g.tasks.length > 0)
+  const solved = $derived(new Set(progress.value.tasksSolved))
   let confirming = $state(false)
 
   const save = (c: Circuit) => progress.update(p => ({ ...p, workbench: c }))
@@ -35,6 +39,20 @@
 
   <section class="tasks">
     <h2>Bauaufgaben</h2>
+    {#each groups as g (g.topic.id)}
+      <h3>{g.topic.title}</h3>
+      <ul>
+        {#each g.tasks as t (t.id)}
+          <li>
+            <a class="task" class:done={solved.has(t.id)} href={hrefFor({ name: 'buildTask', taskId: t.id })}>
+              <span class="mark" aria-hidden="true">{solved.has(t.id) ? '✓' : ''}</span>
+              <span class="name">{t.title}</span>
+              {#if solved.has(t.id)}<span class="sr">gelöst</span>{/if}
+            </a>
+          </li>
+        {/each}
+      </ul>
+    {/each}
   </section>
 </main>
 
@@ -53,4 +71,14 @@
   .btn.danger { background: #ffe3e3; border-color: #c92a2a; color: #8a1414; }
   .tasks { margin-top: 1.5rem; }
   h2 { font-size: 1.4rem; margin: 0 0 0.5rem; }
+  h3 { font-size: 1.1rem; margin: 1rem 0 0.4rem; color: #6b4a22; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0.6rem; }
+  .task {
+    display: flex; align-items: center; gap: 0.6rem; min-height: 56px; padding: 0.4rem 0.9rem; border-radius: 1rem;
+    background: #fff; border: 3px solid #8a5a2e; color: var(--c-text); font-weight: 700; text-decoration: none;
+  }
+  .task.done { background: #e6f7e9; border-color: #2f9e44; }
+  .mark { flex: 0 0 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid #b8a58a; text-align: center; line-height: 1.4rem; color: #fff; font-size: 1rem; }
+  .task.done .mark { background: #2f9e44; border-color: #2f9e44; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
