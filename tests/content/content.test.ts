@@ -9,7 +9,7 @@ import { simulate } from '../../src/sim/simulate'
 import type { Illustration, Question } from '../../src/quiz/types'
 
 // Jeder Inhalts-Task trägt seine Themen hier ein; Task 14 entfernt den Filter.
-const CONTENT_DONE: TopicId[] = ['stromkreis', 'bauteile']
+const CONTENT_DONE: TopicId[] = ['stromkreis', 'bauteile', 'leiter', 'schalter']
 const ALL_DONE = CONTENT_DONE.length === TOPICS.length
 
 const MIN_TYPES = 3

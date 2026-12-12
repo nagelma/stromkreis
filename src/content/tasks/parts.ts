@@ -15,3 +15,5 @@ export const BATTERY: PaletteItem = { kind: 'battery' };
 export const LAMP: PaletteItem = { kind: 'lamp' };
 export const SWITCH: PaletteItem = { kind: 'switch' };
 export const object = (material: MaterialId): PaletteItem => ({ kind: 'object', material });
+
+export const objectPart = (id: string, material: MaterialId, x: number, y: number, rotation: Rot = 0): Part => ({ id, kind: 'object', x, y, rotation, material });
