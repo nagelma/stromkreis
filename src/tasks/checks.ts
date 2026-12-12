@@ -40,6 +40,18 @@ export function withLamp(c: Circuit, id: string, removed: boolean): Circuit {
   return { ...c, parts: c.parts.map(p => (p.id === id && p.kind === 'lamp' ? { ...p, removed } : p)) };
 }
 
+/** Kopie, in der alle Lämpchen eingedreht sind: Geprüft wird dann der Aufbau, nicht ein gerade herausgedrehtes Lämpchen. */
+export function screwedIn(c: Circuit): Circuit {
+  return { ...c, parts: c.parts.map(p => (p.kind === 'lamp' && p.removed ? { ...p, removed: false } : p)) };
+}
+
+/** Ist gerade ein Lämpchen herausgedreht? */
+export function hasRemovedLamp(c: Circuit): boolean {
+  return c.parts.some(p => p.kind === 'lamp' && p.removed);
+}
+
+export const REMOVED_LAMP_HINT = 'Ein Lämpchen ist herausgedreht. Tippe es an, dann ist es wieder drin.';
+
 export function withMaterial(c: Circuit, id: string, material: MaterialId): Circuit {
   return { ...c, parts: c.parts.map(p => (p.id === id && p.kind === 'object' ? { ...p, material } : p)) };
 }

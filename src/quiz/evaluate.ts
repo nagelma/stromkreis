@@ -1,4 +1,5 @@
-import { taskById } from '../tasks/checks'
+import { screwedIn, taskById } from '../tasks/checks'
+import type { Circuit } from '../sim/types'
 import type { Answer, Question } from './types'
 
 const isNumArr = (a: unknown): a is number[] => Array.isArray(a) && a.every(x => typeof x === 'number')
@@ -24,7 +25,8 @@ export function evaluate(q: Question, a: Answer): boolean {
       case 'build': {
         if (!a || typeof a !== 'object' || Array.isArray(a)) return false
         const task = taskById(q.taskId)
-        return task ? task.check(a as import('../sim/types').Circuit).ok === true : false
+        // Im Quiz gibt es keine Rückmeldung: bewertet wird der Aufbau, ein versehentlich herausgedrehtes Lämpchen zählt nicht.
+        return task ? task.check(screwedIn(a as Circuit)).ok === true : false
       }
     }
   } catch {

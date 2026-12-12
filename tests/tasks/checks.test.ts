@@ -1,5 +1,5 @@
 import {
-  count, isParallel, isSeries, lit, switchControls, switches, withAllSwitches, withLamp, withSwitch,
+  count, isParallel, isSeries, lit, screwedIn, switchControls, taskById, switches, withAllSwitches, withLamp, withSwitch,
 } from '../../src/tasks/checks';
 import { simulate } from '../../src/sim/simulate';
 import type { Circuit } from '../../src/sim/types';
@@ -92,4 +92,20 @@ test('Prüfungen verändern die Schaltung des Kindes nicht', () => {
   switchControls(c, 'S1', ['L1']); isSeries(c, ['L1', 'L2']); isParallel(c, ['L1', 'L2']);
   expect(JSON.stringify(c)).toBe(before);
   expect(simulate(c).short).toBe(false);
+});
+
+describe('herausgedrehte Lämpchen', () => {
+  const unscrew = (c: Circuit, id: string): Circuit => withLamp(c, id, true);
+
+  test('screwedIn dreht alle Lämpchen wieder ein und lässt das Original unverändert', () => {
+    const c = unscrew(twoLampsSeries, 'L2');
+    const s = screwedIn(c);
+    expect(s.parts.filter(p => p.kind === 'lamp').every(p => !p.removed)).toBe(true);
+    expect(c.parts.find(p => p.id === 'L2')?.removed).toBe(true);
+  });
+
+  test('schaltungen-1 und -2 bestehen auch mit einem herausgedrehten Lämpchen', () => {
+    expect(taskById('schaltungen-1')!.check(unscrew(twoLampsSeries, 'L1')).ok).toBe(true);
+    expect(taskById('schaltungen-2')!.check(unscrew(twoLampsParallel, 'L2')).ok).toBe(true);
+  });
 });

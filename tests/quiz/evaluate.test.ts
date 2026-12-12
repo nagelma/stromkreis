@@ -1,6 +1,7 @@
 import { evaluate } from '../../src/quiz/evaluate'
 import type { Answer, Question } from '../../src/quiz/types'
-import { directShort, simpleCircuit } from '../sim/fixtures'
+import { directShort, simpleCircuit, twoLampsParallel, twoLampsSeries } from '../sim/fixtures'
+import { withLamp } from '../../src/tasks/checks'
 
 const b = { id: 'x', topic: 'leiter' as const, prompt: 'p', explain: 'e' }
 const multi: Question = { ...b, type: 'choice', options: [{ text: 'a' }, { text: 'b' }, { text: 'c' }], correct: [0, 2] }
@@ -64,4 +65,13 @@ test('falsch geformte Antworten sind falsch und werfen nie', () => {
     expect(() => evaluate(q, a)).not.toThrow()
     expect(evaluate(q, a)).toBe(false)
   }
+})
+
+test('evaluate build bewertet die Schaltung auch mit herausgedrehtem Lämpchen', () => {
+  const reihe: Question = { ...b, type: 'build', taskId: 'schaltungen-1' }
+  const para: Question = { ...b, type: 'build', taskId: 'schaltungen-2' }
+  const single: Question = { ...b, type: 'build', taskId: 'stromkreis-1' }
+  expect(evaluate(reihe, withLamp(twoLampsSeries, 'L2', true))).toBe(true)
+  expect(evaluate(para, withLamp(twoLampsParallel, 'L1', true))).toBe(true)
+  expect(evaluate(single, withLamp(simpleCircuit, 'L1', true))).toBe(true)
 })

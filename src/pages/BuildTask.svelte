@@ -5,6 +5,7 @@
   import { progress } from '../progress/progress.svelte'
   import type { Circuit } from '../sim/types'
   import SpeakButton from '../speech/SpeakButton.svelte'
+  import { hasRemovedLamp, REMOVED_LAMP_HINT } from '../tasks/checks'
   import type { CheckResult } from '../tasks/types'
   import CircuitImage from '../ui/CircuitImage.svelte'
   import Workbench from '../workbench/Workbench.svelte'
@@ -29,7 +30,9 @@
 
   function check() {
     if (!task) return
-    const r = task.check(circuit)
+    const checked = task.check(circuit)
+    // Liegt es nur an einem herausgedrehten Lämpchen? Dann sagen wir, wie man es wieder eindreht.
+    const r = !checked.ok && hasRemovedLamp(circuit) ? { ...checked, message: `${checked.message} ${REMOVED_LAMP_HINT}` } : checked
     result = r
     if (r.ok) {
       celebrate++
