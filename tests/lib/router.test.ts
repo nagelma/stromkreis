@@ -8,9 +8,13 @@ test('parst alle Routen', () => {
   expect(parseHash('#/testen/gefahren')).toEqual({ name: 'quizTopic', topic: 'gefahren' })
   expect(parseHash('#/lernen/quatsch')).toEqual({ name: 'home' })
   expect(parseHash('')).toEqual({ name: 'home' })
+  expect(parseHash('#/bauen/%E0%A4%A')).toEqual({ name: 'home' })
 })
 
 test('hrefFor ist die Umkehrung von parseHash', () => {
-  for (const r of [{ name: 'learn' }, { name: 'lesson', topic: 'schalter' }, { name: 'quizProbe' }] as Route[])
+  for (const r of [
+    { name: 'home' }, { name: 'learn' }, { name: 'lesson', topic: 'schalter' }, { name: 'build' },
+    { name: 'buildTask', taskId: 'a b/c' }, { name: 'tests' }, { name: 'quizProbe' }, { name: 'result' },
+  ] as Route[])
     expect(parseHash(hrefFor(r))).toEqual(r)
 })

@@ -30,8 +30,14 @@ export function parseHash(hash: string): Route {
       const topic = asTopic(arg)
       return topic ? { name: 'lesson', topic } : HOME
     }
-    case 'bauen':
-      return arg === undefined ? { name: 'build' } : { name: 'buildTask', taskId: decodeURIComponent(arg) }
+    case 'bauen': {
+      if (arg === undefined) return { name: 'build' }
+      try {
+        return { name: 'buildTask', taskId: decodeURIComponent(arg) }
+      } catch {
+        return HOME
+      }
+    }
     case 'testen': {
       if (arg === undefined) return { name: 'tests' }
       if (arg === 'probe') return { name: 'quizProbe' }
