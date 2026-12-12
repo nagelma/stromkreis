@@ -91,3 +91,29 @@ test('getItem wirft → Standardwerte', () => {
   const st = { ...fakeStorage(null), getItem: () => { throw new Error('gesperrt'); } } as Storage;
   expect(loadProgress(st)).toEqual(defaultProgress());
 });
+
+test('addQuiz: nach vielen Kurztests bleiben der letzte pro Thema und die letzten 10 Probe-Trainings erhalten', () => {
+  let p = defaultProgress();
+  p = addQuiz(p, rec(1, { topic: 'leiter' }));
+  for (let i = 0; i < 12; i++) p = addQuiz(p, rec(100 + i, { kind: 'probe', topic: undefined }));
+  p = addQuiz(p, rec(2, { topic: 'schalter' }));
+  for (let i = 0; i < 40; i++) p = addQuiz(p, rec(200 + i, { topic: 'stromkreis' }));
+  expect(p.quizzes).toHaveLength(30);
+  expect(lastQuiz(p, 'topic', 'leiter')?.score).toBe(1);
+  expect(lastQuiz(p, 'topic', 'schalter')?.score).toBe(2);
+  const probes = p.quizzes.filter(q => q.kind === 'probe').map(q => q.score);
+  expect(probes).toEqual([102, 103, 104, 105, 106, 107, 108, 109, 110, 111]);
+  expect(p.quizzes.at(-1)?.score).toBe(239);
+  // Reihenfolge bleibt zeitlich
+  const idx = (s: number) => p.quizzes.findIndex(q => q.score === s);
+  expect(idx(1)).toBeLessThan(idx(102));
+  expect(idx(111)).toBeLessThan(idx(2));
+  expect(idx(2)).toBeLessThan(idx(239));
+});
+
+test('loadProgress kürzt zu lange Listen genauso', () => {
+  const quizzes = [rec(1, { topic: 'leiter' }), ...Array.from({ length: 40 }, (_, i) => rec(200 + i, { topic: 'stromkreis' }))];
+  const l = loadProgress(fakeStorage(JSON.stringify({ ...defaultProgress(), quizzes })));
+  expect(l.quizzes).toHaveLength(30);
+  expect(lastQuiz(l, 'topic', 'leiter')?.score).toBe(1);
+});

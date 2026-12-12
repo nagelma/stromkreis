@@ -7,6 +7,7 @@ export interface Progress { version: 1; lessonsDone: TopicId[]; tasksSolved: str
 
 export const STORAGE_KEY = 'stromkreis.progress';
 const MAX_QUIZZES = 30;
+const KEEP_PROBES = 10;
 
 export function defaultProgress(): Progress {
   return { version: 1, lessonsDone: [], tasksSolved: [], quizzes: [], workbench: null, installHintDismissed: false };
@@ -46,9 +47,9 @@ export function loadProgress(storage: Storage): Progress {
     const lessonsDone = cleanTopics(d.lessonsDone);
     if (!lessonsDone || !isStringArray(d.tasksSolved) || !Array.isArray(d.quizzes) || typeof d.installHintDismissed !== 'boolean') return defaultProgress();
     if (d.workbench !== null && !isObj(d.workbench)) return defaultProgress();
-    const quizzes = d.quizzes.map(cleanQuiz).filter((q): q is QuizRecord => q !== null).slice(-MAX_QUIZZES);
+    const quizzes = d.quizzes.map(cleanQuiz).filter((q): q is QuizRecord => q !== null);
     return {
-      version: 1, lessonsDone, tasksSolved: d.tasksSolved, quizzes,
+      version: 1, lessonsDone, tasksSolved: d.tasksSolved, quizzes: pruneQuizzes(quizzes),
       workbench: d.workbench === null ? null : sanitize(d.workbench),
       installHintDismissed: d.installHintDismissed,
     };
@@ -65,8 +66,26 @@ export function saveProgress(storage: Storage, p: Progress): void {
   }
 }
 
+/**
+ * Kürzt die Liste auf höchstens MAX_QUIZZES Einträge. Immer erhalten bleiben der neueste Kurztest pro Thema
+ * und die neuesten KEEP_PROBES Probe-Trainings; der Rest wird mit den neuesten übrigen aufgefüllt. Die Reihenfolge bleibt.
+ */
+export function pruneQuizzes(qs: QuizRecord[]): QuizRecord[] {
+  if (qs.length <= MAX_QUIZZES) return qs;
+  const keep = new Set<number>();
+  const topicsSeen = new Set<string>();
+  let probes = 0;
+  for (let i = qs.length - 1; i >= 0; i--) {
+    const q = qs[i];
+    if (q.kind === 'probe') { if (probes < KEEP_PROBES) { keep.add(i); probes++; } }
+    else if (q.topic && !topicsSeen.has(q.topic)) { keep.add(i); topicsSeen.add(q.topic); }
+  }
+  for (let i = qs.length - 1; i >= 0 && keep.size < MAX_QUIZZES; i--) keep.add(i);
+  return qs.filter((_, i) => keep.has(i));
+}
+
 export function addQuiz(p: Progress, r: QuizRecord): Progress {
-  return { ...p, quizzes: [...p.quizzes, r].slice(-MAX_QUIZZES) };
+  return { ...p, quizzes: pruneQuizzes([...p.quizzes, r]) };
 }
 
 export function lastQuiz(p: Progress, kind: 'topic' | 'probe', topic?: TopicId): QuizRecord | undefined {
