@@ -1,6 +1,7 @@
 <script lang="ts">
   import { BUILD_TASKS } from '../content/tasks'
   import { TOPICS } from '../content/topics'
+  import InstallHint from '../ui/InstallHint.svelte'
   import { hrefFor } from '../lib/router.svelte'
   import { lastQuiz } from '../progress/progress'
   import { progress } from '../progress/progress.svelte'
@@ -32,6 +33,7 @@
     <p><span aria-hidden="true">🔧</span> {solved} von {BUILD_TASKS.length} Bauaufgaben gelöst</p>
     {#if probe}<p><span aria-hidden="true">📝</span> Letztes Probe-Training: {probe.score} von {probe.total}</p>{/if}
   </section>
+  <InstallHint />
 </main>
 
 <style>
