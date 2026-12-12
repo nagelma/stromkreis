@@ -1,7 +1,7 @@
 <script lang="ts">
   // Schreibgeschützte Darstellung einer Schaltung (als Bild der Werkbank oder als Schaltplan), mit Simulation.
   import { simulate } from '../sim/simulate'
-  import type { Circuit } from '../sim/types'
+  import type { Circuit, SimResult } from '../sim/types'
   import Schematic from '../schematic/Schematic.svelte'
   import { schematicCenter } from '../schematic/schematic'
   import { BOARD, terminalPosition, wirePath } from '../workbench/geometry'
@@ -15,13 +15,15 @@
   import TestObject from '../workbench/parts/TestObject.svelte'
 
   // flow: in der Bild-Ansicht laufende Punkte (oder bei reduzierter Bewegung feste Pfeile) auf den Kabeln zeigen
-  let { circuit, view, width = 460, flow = false }: { circuit: Circuit; view: 'bild' | 'schaltplan'; width?: number; flow?: boolean } = $props()
+  // live: false zeigt die Schaltung „ausgeschaltet“ (kein Licht, kein Kurzschluss, keine Punkte), damit Quizbilder die Antwort nicht verraten
+  let { circuit, view, width = 460, flow = false, live = true }: { circuit: Circuit; view: 'bild' | 'schaltplan'; width?: number; flow?: boolean; live?: boolean } = $props()
   const reduced = prefersReducedMotion()
 
   const WIRE_COLORS = ['#d62839', '#2b6cb0', '#2f9e44', '#f08c00', '#7b3fa0']
   const TERMINALS = [0, 1] as const
 
-  const sim = $derived(simulate(circuit))
+  const NEUTRAL: SimResult = { short: false, shortBatteries: [], lampBrightness: {}, wireCurrent: {}, partCurrent: {} }
+  const sim = $derived(live ? simulate(circuit) : NEUTRAL)
 
   // Der Schaltplan füllt nur einen Streifen der Fläche: oben und unten wird zugeschnitten, damit er größer erscheint.
   const crop = $derived.by(() => {

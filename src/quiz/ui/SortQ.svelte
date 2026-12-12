@@ -70,7 +70,7 @@
             style:transform={drag?.moved && drag.i === i ? `translate(${drag.x}px, ${drag.y}px)` : undefined}
             aria-pressed={picked === i} onclick={() => tapItem(i)}
             onpointerdown={e => down(e, i)} onpointermove={move} onpointerup={up} onpointercancel={() => (drag = null)}>
-            {#if it.image}<IllustrationView image={it.image} width={120} />{/if}<span>{it.label}</span>
+            {#if it.image}<IllustrationView image={it.image} width={120} live={false} />{/if}<span>{it.label}</span>
           </button>
         </li>
       {/each}

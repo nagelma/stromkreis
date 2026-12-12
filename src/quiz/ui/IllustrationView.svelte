@@ -3,13 +3,14 @@
   import CircuitImage from '../../ui/CircuitImage.svelte'
   import type { Illustration } from '../types'
 
-  let { image, width = 360 }: { image: Illustration; width?: number } = $props()
+  // live: false für Quizbilder, damit Lämpchen und Kurzschluss die Antwort nicht verraten
+  let { image, width = 360, live = true }: { image: Illustration; width?: number; live?: boolean } = $props()
 
   const Svg = $derived(image.kind === 'svg' ? ILLUSTRATIONS[image.name] : undefined)
 </script>
 
 {#if image.kind === 'circuit'}
-  <CircuitImage circuit={image.circuit} view={image.view} {width} />
+  <CircuitImage circuit={image.circuit} view={image.view} {width} {live} />
 {:else if Svg}
   <div class="svg" style:width="min(100%, {width}px)"><Svg /></div>
 {:else}

@@ -47,7 +47,7 @@
           <li>
             <button type="button" class="q-opt" class:on={pickedLeft === l} class:filled={cur[l] >= 0} aria-pressed={pickedLeft === l} onclick={() => tapLeft(l)}>
               <span class="mark" aria-hidden="true">{cur[l] >= 0 ? MARKS[l % MARKS.length] : '○'}</span>
-              {#if typeof p.left === 'string'}<span>{p.left}</span>{:else}<IllustrationView image={p.left} width={150} />{/if}
+              {#if typeof p.left === 'string'}<span>{p.left}</span>{:else}<IllustrationView image={p.left} width={150} live={false} />{/if}
             </button>
           </li>
         {/each}

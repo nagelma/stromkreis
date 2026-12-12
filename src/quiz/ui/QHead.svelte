@@ -12,5 +12,5 @@
   <SpeakButton text={q.prompt} />
 </div>
 {#if showImage && q.image}
-  <div class="q-image"><IllustrationView image={q.image} width={420} /></div>
+  <div class="q-image"><IllustrationView image={q.image} width={420} live={false} /></div>
 {/if}

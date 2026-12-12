@@ -31,7 +31,7 @@
     <QHead {q} showImage={false} />
     <p class="q-hint">Tippe auf die Stelle im Bild.</p>
     <div class="stage">
-      <IllustrationView image={q.image} width={560} />
+      <IllustrationView image={q.image} width={560} live={false} />
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
       <svg class="layer" viewBox="0 0 {BOARD.width} {BOARD.height}" preserveAspectRatio="none" onclick={tap} data-testid="hotspot-layer">
         {#if marked}

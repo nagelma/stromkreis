@@ -27,7 +27,7 @@
         {@const o = q.options[i]}
         <li class="q-row">
           <button type="button" class="q-opt" aria-pressed={chosen.includes(i)} onclick={() => tap(i)}>
-            {#if o.image}<IllustrationView image={o.image} width={300} />{/if}
+            {#if o.image}<IllustrationView image={o.image} width={300} live={false} />{/if}
             {#if o.text}<span>{o.text}</span>{/if}
           </button>
           {#if o.text}<SpeakButton text={o.text} />{/if}
