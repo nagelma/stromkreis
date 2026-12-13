@@ -1,5 +1,6 @@
 <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strom erzeugen: Wasserkraft, Windkraft, Sonnenenergie und Wärmekraftwerk">
   <rect width="600" height="400" rx="24" fill="#fff8ec" />
+  <g font-family="Andika, system-ui, sans-serif" font-size="22" font-weight="700" fill="#25201a">
   <!-- Wasser: Staumauer mit Stausee -->
   <g>
     <rect x="16" y="16" width="276" height="176" rx="16" fill="#eaf5ff" />
@@ -44,5 +45,5 @@
     <rect x="500" y="244" width="14" height="46" fill="#8a857b" stroke="#5c574d" stroke-width="3" />
     <text x="446" y="374" text-anchor="middle">Kohle, Gas, Öl</text>
   </g>
-  <style>text { font-family: Andika, system-ui, sans-serif; font-size: 22px; font-weight: 700; fill: #25201a; }</style>
+  </g>
 </svg>

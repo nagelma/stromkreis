@@ -30,6 +30,12 @@ test('Liste in der Lernseite hat einen Vorlese-Knopf für alle Punkte; doppelte 
   expect(text).toContain('Nasse Hände weg')
 })
 
+test('Beispiel-Kasten hat einen Vorlese-Knopf', async () => {
+  render(LessonBlock, { block: { type: 'beispiel', text: 'Die Taschenlampe.' } })
+  expect(screen.getByText('Beispiel:')).toBeTruthy()
+  expect(await readAll()).toContain('Beispiel: Die Taschenlampe.')
+})
+
 test('Bildunterschrift hat einen Vorlese-Knopf', async () => {
   render(LessonBlock, { block: { type: 'figure', image: { kind: 'svg', name: 'warnschild' }, caption: 'Vorsicht, Strom!' } })
   expect(await readAll()).toContain('Vorsicht, Strom!')

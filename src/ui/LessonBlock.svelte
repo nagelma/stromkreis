@@ -17,6 +17,10 @@
   <aside class="merke">
     <div class="row"><p><strong>Merke:</strong> {block.text}</p><SpeakButton text={`Merke: ${block.text}`} /></div>
   </aside>
+{:else if block.type === 'beispiel'}
+  <aside class="beispiel">
+    <div class="row"><p><strong>Beispiel:</strong> {block.text}</p><SpeakButton text={`Beispiel: ${block.text}`} /></div>
+  </aside>
 {:else if block.type === 'figure'}
   <figure><IllustrationView image={block.image} width={520} /><figcaption><span>{block.caption}</span><SpeakButton text={block.caption} /></figcaption></figure>
 {:else if block.type === 'animation'}
@@ -37,6 +41,8 @@
   .row :global(.speak) { flex: none; margin-top: 0.4rem; }
   .merke { margin: 1.25rem 0; padding: 0.75rem 1.25rem; border-radius: 1.25rem; background: #fff3c4; border: 3px solid var(--c-strom); }
   .merke strong { color: #8a4b00; }
+  .beispiel { margin: 1.25rem 0; padding: 0.75rem 1.25rem; border-radius: 1.25rem; background: #e9f6ec; border: 3px dashed #4c9a5e; }
+  .beispiel strong { color: #2f6b3d; }
   figure { margin: 1.25rem 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
   figcaption { display: flex; align-items: center; justify-content: center; gap: 0.75rem; text-align: center; font-size: 1rem; }
   figcaption :global(.speak) { flex: none; }

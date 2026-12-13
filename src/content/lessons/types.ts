@@ -7,6 +7,7 @@ export type Block =
   | { type: 'h'; text: string }
   | { type: 'p'; text: string }
   | { type: 'merke'; text: string }
+  | { type: 'beispiel'; text: string }
   | { type: 'figure'; image: Illustration; caption: string }
   | { type: 'animation'; name: AnimationName }
   | { type: 'list'; items: string[] }

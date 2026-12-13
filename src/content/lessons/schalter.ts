@@ -27,6 +27,8 @@ export const schalterLesson: Lesson = {
     { type: 'figure', image: { kind: 'svg', name: 'schalter-selbstbau' }, caption: 'Selbstbau-Schalter: Zwei Reißnägel auf einem Brettchen. Die Büroklammer berührt beide, der Schalter ist an. Berührt sie nur einen, ist er aus.' },
     { type: 'p', text: 'Wo der Schalter in einer Reihe sitzt, ist egal. Er kann vor oder hinter dem Lämpchen liegen. Der Kreis wird an jeder Stelle unterbrochen.' },
     { type: 'figure', image: { kind: 'circuit', circuit: parallel, view: 'bild' }, caption: 'In einer Parallelschaltung kann jeder Zweig einen eigenen Schalter haben. Oben ist der Schalter an, unten aus.' },
-    { type: 'p', text: 'Im Alltag benutzt du Schalter oft: den Lichtschalter im Zimmer oder den Schalter an der Taschenlampe.' },
+    { type: 'p', text: 'Im Alltag benutzt du Schalter oft: den Lichtschalter im Zimmer, den Knopf an der Taschenlampe oder die Klingel an der Haustür.' },
+    { type: 'figure', image: { kind: 'svg', name: 'schalter-alltag' }, caption: 'Schalter im Alltag: Jeder öffnet und schließt einen Stromkreis.' },
+    { type: 'beispiel', text: 'Drückst du den Lichtschalter, schließt sich der Stromkreis zur Lampe an der Decke. Sie leuchtet. Drückst du noch einmal, öffnet sich der Kreis und es wird dunkel.' },
   ],
 }

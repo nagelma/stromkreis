@@ -31,15 +31,17 @@ test('alle Themen: Aufbau der Lernseite', () => {
     expect(l, t).toBeDefined()
     if (!l) continue
     expect(l.blocks.length, t).toBeGreaterThanOrEqual(4)
-    expect(l.blocks.length, t).toBeLessThanOrEqual(8)
+    expect(l.blocks.length, t).toBeLessThanOrEqual(14)
     expect(l.blocks.some(b => b.type === 'merke'), `${t}: Merke`).toBe(true)
+    expect(l.blocks.some(b => b.type === 'beispiel'), `${t}: Beispiel`).toBe(true)
+    expect(l.blocks.filter(b => b.type === 'figure' || b.type === 'animation').length, `${t}: mind. 2 Bilder`).toBeGreaterThanOrEqual(2)
     expect(l.blocks.some(b => b.type === 'figure' || b.type === 'animation'), `${t}: Bild/Animation`).toBe(true)
     for (const id of l.taskIds) expect(taskById(id), id).toBeDefined()
   }
 })
 
 test('alle Illustrationen sind vorhanden', () => {
-  for (const n of ['gluehlampe', 'batterie-pole', 'fassung', 'steckdose', 'schalter-selbstbau', 'kabel-aufbau', 'warnschild', 'kraftwerke'] as const)
+  for (const n of ['gluehlampe', 'batterie-pole', 'fassung', 'steckdose', 'schalter-selbstbau', 'kabel-aufbau', 'warnschild', 'kraftwerke', 'taschenlampe', 'lampe-an-batterie', 'leiter-nichtleiter', 'schalter-alltag', 'schaltzeichen', 'gefahren-regeln', 'strom-nutzen', 'stromweg', 'windrad-aufbau', 'wasserkraftwerk', 'solarzelle'] as const)
     expect(ILLUSTRATIONS[n], n).toBeDefined()
 })
 
