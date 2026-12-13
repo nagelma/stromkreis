@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { addPart, rotatePart } from '../../src/workbench/editor';
 import {
-  BOARD, FREE_SPOT_DISTANCE, TERMINAL_HIT_RADIUS, freeSpot, hitPart, hitTerminal, terminalPosition, wirePath,
+  BOARD, FREE_SPOT_DISTANCE, TERMINAL_HIT_RADIUS, bendInsertIndex, freeSpot, hitPart, hitTerminal, terminalPosition, wirePath,
 } from '../../src/workbench/geometry';
 import type { Circuit, PartKind } from '../../src/sim/types';
 
@@ -133,5 +133,31 @@ describe('freeSpot', () => {
     for (let i = 0; i < 3; i++) { const pt = freeSpot(c); c = addPart(c, 'lamp', pt.x, pt.y).circuit; }
     c = { ...c, parts: c.parts.slice(1) };
     expect(far(c, freeSpot(c))).toBe(true);
+  });
+});
+
+describe('Kabel mit Knickpunkten', () => {
+  const from = { x: 0, y: 0 };
+  const to = { x: 300, y: 0 };
+  const bends = [{ x: 100, y: 100 }, { x: 200, y: 100 }];
+
+  test('der Pfad läuft durch jeden Knickpunkt und endet am Ziel', () => {
+    const d = wirePath(from, to, bends);
+    expect(d.startsWith('M 0 0')).toBe(true);
+    expect(d).toContain('100 100');
+    expect(d).toContain('200 100');
+    expect(d.trim().endsWith('300 0')).toBe(true);
+    expect(d.match(/C/g)).toHaveLength(3); // ein Bogen pro Abschnitt
+  });
+
+  test('ohne Knickpunkte bleibt der durchhängende Bogen', () => {
+    expect(wirePath(from, to, [])).toBe(wirePath(from, to));
+  });
+
+  test('bendInsertIndex wählt den Abschnitt, der dem Finger am nächsten ist', () => {
+    expect(bendInsertIndex(from, [], to, { x: 150, y: 30 })).toBe(0);
+    expect(bendInsertIndex(from, bends, to, { x: 40, y: 50 })).toBe(0);
+    expect(bendInsertIndex(from, bends, to, { x: 150, y: 110 })).toBe(1);
+    expect(bendInsertIndex(from, bends, to, { x: 260, y: 40 })).toBe(2);
   });
 });

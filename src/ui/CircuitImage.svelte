@@ -39,7 +39,7 @@
     const b = partById.get(w.b.partId)
     if (!a || !b) return []
     const n = Number(/\d+/.exec(w.id)?.[0] ?? 0)
-    return [{ id: w.id, d: wirePath(terminalPosition(a, w.a.terminal), terminalPosition(b, w.b.terminal)), color: WIRE_COLORS[n % WIRE_COLORS.length], current: sim.wireCurrent[w.id] ?? 0 }]
+    return [{ id: w.id, d: wirePath(terminalPosition(a, w.a.terminal), terminalPosition(b, w.b.terminal), w.points), color: WIRE_COLORS[n % WIRE_COLORS.length], current: sim.wireCurrent[w.id] ?? 0 }]
   }))
 </script>
 

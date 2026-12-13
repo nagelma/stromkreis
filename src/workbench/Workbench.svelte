@@ -3,8 +3,8 @@
   import { CURRENT_VISIBLE, MATERIALS } from '../sim/constants'
   import { simulate } from '../sim/simulate'
   import type { Circuit, MaterialId, Part, TerminalRef } from '../sim/types'
-  import { addPart, addWire, movePart, removePart, removeWire, rotatePart, toggleLamp, toggleSwitch } from './editor'
-  import { BOARD, TERMINAL_HIT_RADIUS, freeSpot, hitPart, hitTerminal, terminalPosition, wirePath, type Point } from './geometry'
+  import { MAX_BENDS, addBend, addPart, addWire, moveBend, movePart, removeBend, removePart, removeWire, rotatePart, toggleLamp, toggleSwitch } from './editor'
+  import { BOARD, TERMINAL_HIT_RADIUS, bendInsertIndex, freeSpot, hitPart, hitTerminal, terminalPosition, wirePath, type Point } from './geometry'
   import { createGestures, TAP_SLOP_CSS, type GestureAction, type PaletteItem, type Target } from './gestures'
   import { dropWireStep, sameRef, tapTerminalStep, type WireStep } from './wiring'
   import CurrentDots from './CurrentDots.svelte'
@@ -49,17 +49,34 @@
   let drag = $state<{ id: string; x: number; y: number; dx: number; dy: number } | null>(null)
   /** Kabel, das gerade von einem Anschluss aus gezogen wird */
   let wireDrag = $state<{ from: TerminalRef; x: number; y: number } | null>(null)
+  /** Knickpunkt, der gerade gezogen wird (isNew: wird beim Loslassen neu eingefügt) */
+  let bendDrag = $state<{ wireId: string; index: number; isNew: boolean; x: number; y: number } | null>(null)
   /** schwebendes Menü nach langem Druck */
   let menu = $state<{ kind: 'part' | 'wire'; id: string; at: Point } | null>(null)
   let downPt: Point = { x: 0, y: 0 }
 
   // Mindestens 44 CSS-px Trefferfläche, auch wenn die Werkbank klein dargestellt wird.
   const hitR = $derived(Math.max(TERMINAL_HIT_RADIUS, 24 / scale))
+  const bendR = $derived(Math.max(28, 22 / scale))
 
   const view = $derived.by((): Circuit => {
     const d = drag
-    if (!d) return circuit
-    return { ...circuit, parts: circuit.parts.map(p => (p.id === d.id ? { ...p, x: d.x, y: d.y } : p)) }
+    const b = bendDrag
+    let c = circuit
+    if (d) c = { ...c, parts: c.parts.map(p => (p.id === d.id ? { ...p, x: d.x, y: d.y } : p)) }
+    if (b) {
+      c = {
+        ...c,
+        wires: c.wires.map(w => {
+          if (w.id !== b.wireId) return w
+          const pts = [...(w.points ?? [])]
+          if (b.isNew) pts.splice(b.index, 0, { x: b.x, y: b.y })
+          else pts[b.index] = { x: b.x, y: b.y }
+          return { ...w, points: pts }
+        }),
+      }
+    }
+    return c
   })
   const sim = $derived(simulate(circuit))
   const partById = $derived(new Map(view.parts.map(p => [p.id, p])))
@@ -71,7 +88,8 @@
     const n = Number(/\d+/.exec(w.id)?.[0] ?? 0)
     return [{
       id: w.id,
-      d: wirePath(terminalPosition(a, w.a.terminal), terminalPosition(b, w.b.terminal)),
+      d: wirePath(terminalPosition(a, w.a.terminal), terminalPosition(b, w.b.terminal), w.points),
+      points: w.points ?? [],
       color: WIRE_COLORS[n % WIRE_COLORS.length],
       current: sim.wireCurrent[w.id] ?? 0,
     }]
@@ -167,6 +185,39 @@
         // Auswahl bleibt bis zum Loslassen: Endet das Ziehen auf dem Start-Anschluss, war es ein Tippen.
         wireDrag = { from: a.from, x: a.x, y: a.y }
         return
+      case 'dragBend': {
+        const pt = clampToBoard(a)
+        if (!bendDrag || bendDrag.wireId !== a.wireId) {
+          const w = circuit.wires.find(x => x.id === a.wireId)
+          const pa = w && partById.get(w.a.partId)
+          const pb = w && partById.get(w.b.partId)
+          if (!w || !pa || !pb) return
+          const pts = w.points ?? []
+          if (a.index === null) {
+            if (pts.length >= MAX_BENDS) return
+            const index = bendInsertIndex(terminalPosition(pa, w.a.terminal), pts, terminalPosition(pb, w.b.terminal), downPt)
+            bendDrag = { wireId: a.wireId, index, isNew: true, ...pt }
+          } else {
+            if (!(a.index in pts)) return
+            bendDrag = { wireId: a.wireId, index: a.index, isNew: false, ...pt }
+          }
+        }
+        selected = null
+        bendDrag = { ...bendDrag, ...pt }
+        return
+      }
+      case 'dropBend': {
+        const b = bendDrag
+        bendDrag = null
+        if (!b || b.wireId !== a.wireId) return
+        const c = clampToBoard(a)
+        const pt = { x: Math.round(c.x), y: Math.round(c.y) }
+        onchange(b.isNew ? addBend(circuit, b.wireId, b.index, pt) : moveBend(circuit, b.wireId, b.index, pt))
+        return
+      }
+      case 'tapBend':
+        onchange(removeBend(circuit, a.wireId, a.index))
+        return
       case 'dropWire': {
         const snap = hitTerminal(view, a, hitR)
         wireDrag = null
@@ -201,15 +252,18 @@
     boxOpen = false
     const pt = toBoard(e)
     let target: Target = { kind: 'empty' }
-    // Reihenfolge: Anschluss, sichtbares Kabel (liegt oben), Teil, breite Kabel-Trefferfläche
+    // Reihenfolge: Anschluss, Knickpunkt, Teil (Kabel liegen darunter), Kabel, breite Kabel-Trefferfläche
     const el = e.target instanceof Element ? e.target : null
     const term = hitTerminal(view, pt, hitR)
+    const bendWire = el?.getAttribute('data-bend-wire')
+    const bendIndex = Number(el?.getAttribute('data-bend-index'))
     const coreId = el?.getAttribute('data-wire-core')
     const partId = hitPart(view, pt)
     const wideId = el?.getAttribute('data-wire')
     if (term) target = { kind: 'terminal', ref: term }
-    else if (coreId) target = { kind: 'wire', id: coreId }
+    else if (bendWire && Number.isInteger(bendIndex)) target = { kind: 'bend', wireId: bendWire, index: bendIndex }
     else if (partId) target = { kind: 'part', id: partId }
+    else if (coreId) target = { kind: 'wire', id: coreId }
     else if (wideId) target = { kind: 'wire', id: wideId }
     downPt = pt
     capture(e)
@@ -233,6 +287,7 @@
     gestures.cancel(e.pointerId)
     drag = null
     wireDrag = null
+    bendDrag = null
   }
 
   function deleteTarget() {
@@ -248,7 +303,7 @@
 
   function setMode(m: 'bild' | 'schaltplan') {
     mode = m
-    selected = null; menu = null; boxOpen = false; drag = null; wireDrag = null
+    selected = null; menu = null; boxOpen = false; drag = null; wireDrag = null; bendDrag = null
   }
 
   // Teile/Kabel, die es nicht mehr gibt (z. B. nach „Alles abräumen“), aus der Auswahl nehmen
@@ -299,7 +354,7 @@
       {/if}
     </div>
   {:else}
-  <p class="hint">Tippe einen Anschluss an und dann einen zweiten – schon liegt ein Kabel.</p>
+  <p class="hint">Tippe einen Anschluss an und dann einen zweiten – schon liegt ein Kabel. Zieh am Kabel, um es um die Teile herumzulegen.</p>
 
   <div class="board-wrap" class:dragging={!!drag}>
     <svg bind:this={svg} viewBox="0 0 {BOARD.width} {BOARD.height}" class="board" onpointerdown={onBoardDown}
@@ -328,6 +383,16 @@
       </g>
       <rect width={BOARD.width} height={BOARD.height} rx="28" class="frame" />
 
+      <!-- Kabel liegen unter den Teilen und verdecken sie nie; Knickpunkte und Anschlüsse liegen oben -->
+      {#each wires as w (w.id)}
+        <WirePath id={w.id} d={w.d} color={w.color} marked={menu?.kind === 'wire' && menu.id === w.id} />
+      {/each}
+      {#each wires as w (w.id)}
+        {#if Math.abs(w.current) > CURRENT_VISIBLE}
+          <CurrentDots d={w.d} current={w.current} {reduced} />
+        {/if}
+      {/each}
+
       {#each view.parts as p (p.id)}
         <g transform="translate({p.x} {p.y}) rotate({p.rotation})" class="part"
           class:lifted={drag?.id === p.id} class:marked={menu?.kind === 'part' && menu.id === p.id}>
@@ -338,14 +403,14 @@
         </g>
       {/each}
 
-      <!-- Kabel liegen auf den Teilen, die Anschlüsse ganz oben -->
+      <!-- Knickpunkte liegen über den Teilen, damit man sie greifen kann -->
       {#each wires as w (w.id)}
-        <WirePath id={w.id} d={w.d} color={w.color} marked={menu?.kind === 'wire' && menu.id === w.id} />
-      {/each}
-      {#each wires as w (w.id)}
-        {#if Math.abs(w.current) > CURRENT_VISIBLE}
-          <CurrentDots d={w.d} current={w.current} {reduced} />
-        {/if}
+        {#each w.points as pt, i (i)}
+          <g transform="translate({pt.x} {pt.y})" class="bend" class:active={bendDrag?.wireId === w.id && bendDrag.index === i}>
+            <circle r={bendR} class="hit" data-bend-wire={w.id} data-bend-index={i} />
+            <circle r="13" class="knob" style:fill={w.color} />
+          </g>
+        {/each}
       {/each}
 
       {#if rubberBand}
@@ -437,6 +502,10 @@
   }
   @keyframes pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.35); opacity: 0.45; } }
   @media (prefers-reduced-motion: reduce) { .ring { animation: none; stroke-dasharray: 8 6; } }
+
+  .bend .hit { fill: transparent; }
+  .bend .knob { stroke: #fff; stroke-width: 5; pointer-events: none; filter: drop-shadow(1px 2px 1px rgb(0 0 0 / 0.35)); }
+  .bend.active .knob { stroke-width: 7; }
 
   .rubber { fill: none; stroke: #6b6b6b; stroke-width: 11; stroke-linecap: round; stroke-dasharray: 2 16; pointer-events: none; }
 

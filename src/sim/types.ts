@@ -8,7 +8,8 @@ export interface Part {
   material?: MaterialId; // nur object
 }
 export interface TerminalRef { partId: string; terminal: 0 | 1 } // battery: 0 = Pluspol, 1 = Minuspol
-export interface Wire { id: string; a: TerminalRef; b: TerminalRef }
+/** points: Knickpunkte auf der Werkbank (nur fürs Aussehen; Simulation und Schaltplan ignorieren sie) */
+export interface Wire { id: string; a: TerminalRef; b: TerminalRef; points?: { x: number; y: number }[] }
 export interface Circuit { parts: Part[]; wires: Wire[] }
 export interface SimResult {
   short: boolean;                          // irgendeine Batterie im Kurzschluss

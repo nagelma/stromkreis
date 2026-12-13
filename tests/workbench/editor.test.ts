@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  addPart, addWire, movePart, removePart, removeWire, rotatePart, sanitize, toggleLamp, toggleSwitch,
+  MAX_BENDS, addBend, addPart, addWire, moveBend, movePart, removeBend, removePart, removeWire, rotatePart, sanitize, toggleLamp, toggleSwitch,
 } from '../../src/workbench/editor';
 import { simulate } from '../../src/sim/simulate';
 import type { Circuit } from '../../src/sim/types';
@@ -174,5 +174,51 @@ describe('sanitize', () => {
     const c = sanitize({ parts: [{ ...lamp('L3') }], wires: [] });
     expect(addPart(c, 'lamp', 0, 0).id).toBe('L4');
     expect(addPart(c, 'battery', 0, 0).id).toBe('B1');
+  });
+});
+
+describe('Knickpunkte', () => {
+  const base = (): Circuit => ({
+    parts: [battery('B1'), lamp('L1')],
+    wires: [{ id: 'W1', a: T('B1', 0), b: T('L1', 0) }],
+  });
+
+  test('addBend fügt an der Stelle ein, moveBend verschiebt, removeBend entfernt', () => {
+    const c0 = base();
+    const c1 = addBend(c0, 'W1', 0, { x: 400, y: 200 });
+    const c2 = addBend(c1, 'W1', 0, { x: 300, y: 250 });
+    expect(c2.wires[0].points).toEqual([{ x: 300, y: 250 }, { x: 400, y: 200 }]);
+    const c3 = moveBend(c2, 'W1', 1, { x: 450, y: 150 });
+    expect(c3.wires[0].points).toEqual([{ x: 300, y: 250 }, { x: 450, y: 150 }]);
+    const c4 = removeBend(c3, 'W1', 0);
+    expect(c4.wires[0].points).toEqual([{ x: 450, y: 150 }]);
+    expect(removeBend(c4, 'W1', 0).wires[0].points).toBeUndefined();
+    expect(c0.wires[0].points).toBeUndefined(); // unverändert
+  });
+
+  test('höchstens MAX_BENDS Knickpunkte, falsche Indizes ändern nichts', () => {
+    let c = base();
+    for (let i = 0; i < MAX_BENDS + 3; i++) c = addBend(c, 'W1', 0, { x: 300 + i, y: 200 });
+    expect(c.wires[0].points).toHaveLength(MAX_BENDS);
+    expect(moveBend(c, 'W1', 99, { x: 1, y: 1 })).toBe(c);
+    expect(removeBend(c, 'W2', 0)).toBe(c);
+  });
+
+  test('Knickpunkte ändern die Simulation nicht', () => {
+    const c = simpleCircuit;
+    const bent = { ...c, wires: c.wires.map(w => ({ ...w, points: [{ x: 600, y: 100 }] })) };
+    expect(simulate(bent)).toEqual(simulate(c));
+  });
+
+  test('sanitize behält gültige Knickpunkte und verwirft kaputte', () => {
+    const raw = {
+      ...base(),
+      wires: [{ id: 'W1', a: T('B1', 0), b: T('L1', 0), points: [{ x: 1, y: 2 }, { x: 'a', y: 3 }, null, { x: 5, y: NaN }, { x: 7, y: 8 }] }],
+    };
+    expect(sanitize(raw).wires[0].points).toEqual([{ x: 1, y: 2 }, { x: 7, y: 8 }]);
+    const many = { ...base(), wires: [{ id: 'W1', a: T('B1', 0), b: T('L1', 0), points: Array.from({ length: 40 }, (_, i) => ({ x: i, y: i })) }] };
+    expect(sanitize(many).wires[0].points).toHaveLength(MAX_BENDS);
+    const none = { ...base(), wires: [{ id: 'W1', a: T('B1', 0), b: T('L1', 0), points: 'kaputt' }] };
+    expect(sanitize(none).wires[0].points).toBeUndefined();
   });
 });

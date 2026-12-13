@@ -60,6 +60,40 @@ export function removeWire(c: Circuit, id: string): Circuit {
   return { ...c, wires: c.wires.filter(w => w.id !== id) };
 }
 
+/** So viele Knickpunkte darf ein Kabel höchstens haben */
+export const MAX_BENDS = 12;
+type Pt = { x: number; y: number };
+
+function mapBends(c: Circuit, wireId: string, f: (pts: Pt[]) => Pt[] | null): Circuit {
+  const w = c.wires.find(x => x.id === wireId);
+  if (!w) return c;
+  const next = f(w.points ?? []);
+  if (!next) return c;
+  return {
+    ...c,
+    wires: c.wires.map(x => {
+      if (x.id !== wireId) return x;
+      const { points: _old, ...rest } = x;
+      return next.length > 0 ? { ...rest, points: next } : rest;
+    }),
+  };
+}
+
+export function addBend(c: Circuit, wireId: string, index: number, pt: Pt): Circuit {
+  return mapBends(c, wireId, pts => {
+    if (pts.length >= MAX_BENDS || index < 0 || index > pts.length) return null;
+    return [...pts.slice(0, index), { x: pt.x, y: pt.y }, ...pts.slice(index)];
+  });
+}
+
+export function moveBend(c: Circuit, wireId: string, index: number, pt: Pt): Circuit {
+  return mapBends(c, wireId, pts => (index in pts ? pts.map((p, i) => (i === index ? { x: pt.x, y: pt.y } : p)) : null));
+}
+
+export function removeBend(c: Circuit, wireId: string, index: number): Circuit {
+  return mapBends(c, wireId, pts => (index in pts ? pts.filter((_, i) => i !== index) : null));
+}
+
 export function toggleSwitch(c: Circuit, id: string): Circuit {
   return mapPart(c, id, p => (p.kind === 'switch' ? { ...p, closed: !p.closed } : p));
 }
@@ -112,7 +146,11 @@ export function sanitize(input: unknown): Circuit {
     if (!a || !b || sameRef(a, b) || !seen.has(a.partId) || !seen.has(b.partId)) continue;
     if (wires.some(w => (sameRef(w.a, a) && sameRef(w.b, b)) || (sameRef(w.a, b) && sameRef(w.b, a)))) continue;
     wireIds.add(raw.id);
-    wires.push({ id: raw.id, a, b });
+    const points = (Array.isArray(raw.points) ? raw.points : [])
+      .filter((p): p is { x: number; y: number } => isObj(p) && isNum(p.x) && isNum(p.y))
+      .slice(0, MAX_BENDS)
+      .map(p => ({ x: p.x, y: p.y }));
+    wires.push(points.length > 0 ? { id: raw.id, a, b, points } : { id: raw.id, a, b });
   }
   return { parts, wires };
 }

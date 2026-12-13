@@ -7,7 +7,8 @@ import type { Point } from './geometry';
 export type PaletteItem = { kind: PartKind; material?: MaterialId };
 export type Target =
   | { kind: 'terminal'; ref: TerminalRef } | { kind: 'part'; id: string } | { kind: 'wire'; id: string }
-  | { kind: 'palette'; item: PaletteItem } | { kind: 'empty' };
+  | { kind: 'palette'; item: PaletteItem } | { kind: 'empty' }
+  | { kind: 'bend'; wireId: string; index: number };
 export type GestureAction =
   | { type: 'tapTerminal'; ref: TerminalRef } | { type: 'tapPart'; id: string } | { type: 'tapEmpty' }
   | { type: 'dragPart'; id: string; x: number; y: number } | { type: 'dropPart'; id: string; x: number; y: number; overPalette: boolean }
@@ -15,7 +16,11 @@ export type GestureAction =
   | { type: 'longPress'; target: { kind: 'part' | 'wire'; id: string } }
   // Ergänzungen: Leisten-Teil nur angetippt; Kabel direkt von Anschluss zu Anschluss ziehen
   | { type: 'tapPalette'; item: PaletteItem }
-  | { type: 'dragWire'; from: TerminalRef; x: number; y: number } | { type: 'dropWire'; from: TerminalRef; x: number; y: number };
+  | { type: 'dragWire'; from: TerminalRef; x: number; y: number } | { type: 'dropWire'; from: TerminalRef; x: number; y: number }
+  // Knickpunkte: index null = neuen Punkt aus dem Kabel ziehen, sonst vorhandenen Punkt verschieben
+  | { type: 'dragBend'; wireId: string; index: number | null; x: number; y: number }
+  | { type: 'dropBend'; wireId: string; index: number | null; x: number; y: number }
+  | { type: 'tapBend'; wireId: string; index: number };
 
 export const TAP_SLOP = 10;       // Werkbank-Einheiten (Standard, wenn kein Maßstab bekannt ist)
 export const TAP_SLOP_CSS = 12;   // CSS-px: so weit darf ein Kinderfinger zittern, ohne dass aus Tippen Ziehen wird
@@ -60,9 +65,17 @@ export function createGestures(emit: (a: GestureAction) => string | void, timers
     } else if (t.kind === 'terminal') {
       a.mode = 'drag';
       emit({ type: 'dragWire', from: t.ref, x: pt.x, y: pt.y });
+    } else if (t.kind === 'wire' || t.kind === 'bend') {
+      a.mode = 'drag';
+      emitBend('dragBend', t, pt);
     } else {
-      a.mode = 'done'; // Kabel und leere Fläche lassen sich nicht ziehen
+      a.mode = 'done'; // leere Fläche lässt sich nicht ziehen
     }
+  }
+
+  function emitBend(type: 'dragBend' | 'dropBend', t: Target, pt: Point) {
+    if (t.kind === 'wire') emit({ type, wireId: t.id, index: null, x: pt.x, y: pt.y });
+    else if (t.kind === 'bend') emit({ type, wireId: t.wireId, index: t.index, x: pt.x, y: pt.y });
   }
 
   function tap(t: Target) {
@@ -70,6 +83,7 @@ export function createGestures(emit: (a: GestureAction) => string | void, timers
       case 'terminal': emit({ type: 'tapTerminal', ref: t.ref }); break;
       case 'part': emit({ type: 'tapPart', id: t.id }); break;
       case 'palette': emit({ type: 'tapPalette', item: t.item }); break;
+      case 'bend': emit({ type: 'tapBend', wireId: t.wireId, index: t.index }); break;
       default: emit({ type: 'tapEmpty' });
     }
   }
@@ -112,6 +126,7 @@ export function createGestures(emit: (a: GestureAction) => string | void, timers
       }
       if (a.mode !== 'drag') return;
       if (a.target.kind === 'terminal') emit({ type: 'dragWire', from: a.target.ref, x: pt.x, y: pt.y });
+      else if (a.target.kind === 'wire' || a.target.kind === 'bend') emitBend('dragBend', a.target, pt);
       else if (a.partId !== undefined) emit({ type: 'dragPart', id: a.partId, x: pt.x, y: pt.y });
     },
 
@@ -123,6 +138,7 @@ export function createGestures(emit: (a: GestureAction) => string | void, timers
       if (a.mode === 'pending') tap(a.target);
       else if (a.mode === 'drag') {
         if (a.target.kind === 'terminal') emit({ type: 'dropWire', from: a.target.ref, x: pt.x, y: pt.y });
+        else if (a.target.kind === 'wire' || a.target.kind === 'bend') emitBend('dropBend', a.target, pt);
         else if (a.partId !== undefined) emit({ type: 'dropPart', id: a.partId, x: pt.x, y: pt.y, overPalette });
       }
     },

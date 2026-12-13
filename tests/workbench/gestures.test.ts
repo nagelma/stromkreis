@@ -157,8 +157,7 @@ test('Ziehen von einem Anschluss zieht ein Kabel', () => {
   ]);
 });
 
-test('Ziehen auf Kabel oder leerer Fläche erzeugt nichts', () => {
-  g.down(1, P, { kind: 'wire', id: 'W1' }); g.move(1, { x: 300, y: 300 }, false); g.up(1, { x: 300, y: 300 }, false);
+test('Ziehen auf leerer Fläche erzeugt nichts', () => {
   g.down(1, P, { kind: 'empty' }); g.move(1, { x: 300, y: 300 }, false); g.up(1, { x: 300, y: 300 }, false);
   vi.advanceTimersByTime(1000);
   expect(emitted).toEqual([]);
@@ -254,5 +253,37 @@ describe('Tipp-Toleranz in CSS-px', () => {
     h.down(1, P, { kind: 'part', id: 'S1' });
     h.move(1, { x: P.x + 20 / scale, y: P.y }, false);
     expect(out[0]?.type).toBe('dragPart');
+  });
+});
+
+describe('Knickpunkte', () => {
+  test('Ziehen an einem Kabel zieht einen neuen Knickpunkt heraus', () => {
+    g.down(1, P, { kind: 'wire', id: 'W1' });
+    g.move(1, { x: 250, y: 200 }, false);
+    g.move(1, { x: 300, y: 260 }, false);
+    g.up(1, { x: 310, y: 270 }, false);
+    vi.advanceTimersByTime(1000);
+    expect(emitted).toEqual([
+      { type: 'dragBend', wireId: 'W1', index: null, x: 250, y: 200 },
+      { type: 'dragBend', wireId: 'W1', index: null, x: 300, y: 260 },
+      { type: 'dropBend', wireId: 'W1', index: null, x: 310, y: 270 },
+    ]);
+  });
+
+  test('vorhandenen Knickpunkt ziehen verschiebt ihn', () => {
+    g.down(1, P, { kind: 'bend', wireId: 'W1', index: 2 });
+    g.move(1, { x: 250, y: 200 }, false);
+    g.up(1, { x: 260, y: 210 }, false);
+    expect(emitted).toEqual([
+      { type: 'dragBend', wireId: 'W1', index: 2, x: 250, y: 200 },
+      { type: 'dropBend', wireId: 'W1', index: 2, x: 260, y: 210 },
+    ]);
+  });
+
+  test('Knickpunkt antippen meldet tapBend, kein langer Druck', () => {
+    g.down(1, P, { kind: 'bend', wireId: 'W1', index: 0 });
+    vi.advanceTimersByTime(1000);
+    g.up(1, P, false);
+    expect(emitted).toEqual([{ type: 'tapBend', wireId: 'W1', index: 0 }]);
   });
 });

@@ -67,8 +67,10 @@ export function hitPart(c: Circuit, pt: Point): string | null {
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
-// Geschwungener Kabelpfad: hängt in der Mitte leicht durch
-export function wirePath(from: Point, to: Point): string {
+// Geschwungener Kabelpfad: ohne Knickpunkte hängt er in der Mitte leicht durch,
+// mit Knickpunkten läuft er als weiche Kurve genau durch jeden Punkt.
+export function wirePath(from: Point, to: Point, points: Point[] = []): string {
+  if (points.length > 0) return smoothPath([from, ...points, to]);
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const dist = Math.hypot(dx, dy);
@@ -76,6 +78,41 @@ export function wirePath(from: Point, to: Point): string {
   const c1 = { x: from.x + dx * 0.25, y: from.y + dy * 0.25 + sag };
   const c2 = { x: from.x + dx * 0.75, y: from.y + dy * 0.75 + sag };
   return `M ${r1(from.x)} ${r1(from.y)} C ${r1(c1.x)} ${r1(c1.y)}, ${r1(c2.x)} ${r1(c2.y)}, ${r1(to.x)} ${r1(to.y)}`;
+}
+
+// Catmull-Rom-Kurve durch alle Punkte, als kubische Bézier-Abschnitte
+function smoothPath(pts: Point[]): string {
+  let d = `M ${r1(pts[0].x)} ${r1(pts[0].y)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+    d += ` C ${r1(c1.x)} ${r1(c1.y)}, ${r1(c2.x)} ${r1(c2.y)}, ${r1(p2.x)} ${r1(p2.y)}`;
+  }
+  return d;
+}
+
+function distToSegment(p: Point, a: Point, b: Point): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 === 0 ? 0 : Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
+  return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+}
+
+/** An welcher Stelle der Knickpunkt-Liste ein neuer Punkt unter dem Finger eingefügt wird */
+export function bendInsertIndex(from: Point, points: Point[], to: Point, pt: Point): number {
+  const pts = [from, ...points, to];
+  let best = 0;
+  let bestDist = Infinity;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const d = distToSegment(pt, pts[i], pts[i + 1]);
+    if (d < bestDist) { bestDist = d; best = i; }
+  }
+  return best;
 }
 
 /** Mindestabstand zwischen den Mitten eines neuen und eines vorhandenen Teils */
