@@ -17,7 +17,7 @@ export const stromkreisLesson: Lesson = {
     { type: 'h', text: 'Damit das Lämpchen leuchtet' },
     { type: 'p', text: 'Du brauchst eine Batterie, ein Lämpchen und Kabel. Aber die Kabel müssen richtig liegen. Sonst bleibt das Lämpchen dunkel.' },
     { type: 'animation', name: 'stromfluss' },
-    { type: 'merke', text: 'Strom fließt nur in einem geschlossenen Kreis: von der Batterie über Kabel zum Lämpchen und zurück zur Batterie.' },
+    { type: 'merke', text: 'Der Strom fließt unsichtbar in einem Kreislauf, dem Stromkreislauf. Er fließt nur in einem geschlossenen Kreis: von der Batterie über Kabel zum Lämpchen und zurück zur Batterie.' },
     { type: 'p', text: 'Der Strom braucht einen Hinweg und einen Rückweg. Ist der Kreis irgendwo unterbrochen, nennt man ihn offenen Stromkreis. Dann leuchtet nichts.' },
     { type: 'figure', image: { kind: 'circuit', circuit: nurEinKabel, view: 'bild' }, caption: 'Offener Stromkreis: Es gibt nur ein Kabel. Der Rückweg fehlt, das Lämpchen bleibt dunkel.' },
     { type: 'list', items: [

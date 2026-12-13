@@ -4,6 +4,7 @@ import BatteriePole from './BatteriePole.svelte'
 import Fassung from './Fassung.svelte'
 import Gluehlampe from './Gluehlampe.svelte'
 import KabelAufbau from './KabelAufbau.svelte'
+import Kraftwerke from './Kraftwerke.svelte'
 import SchalterSelbstbau from './SchalterSelbstbau.svelte'
 import Steckdose from './Steckdose.svelte'
 import SymbolBatterie from './SymbolBatterie.svelte'
@@ -21,6 +22,7 @@ export const ILLUSTRATIONS: Record<IllustrationName, Component> = {
   'schalter-selbstbau': SchalterSelbstbau,
   'kabel-aufbau': KabelAufbau,
   warnschild: Warnschild,
+  kraftwerke: Kraftwerke,
   'symbol-batterie': SymbolBatterie,
   'symbol-lampe': SymbolLampe,
   'symbol-schalter-offen': SymbolSchalterOffen,

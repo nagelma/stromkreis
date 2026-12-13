@@ -136,4 +136,32 @@ export const leiterQuestions: Question[] = [
     prompt: 'Baue einen Prüfstand und teste die Büroklammer.',
     explain: 'Die Büroklammer liegt mitten im Kreis und das Lämpchen leuchtet. Also ist sie ein Leiter.',
   },
+  {
+    id: 'leiter-14', topic: 'leiter', type: 'sort',
+    prompt: 'Guter Leiter oder Nichtleiter? Ordne zu.',
+    buckets: ['Guter Leiter', 'Nichtleiter'],
+    items: [
+      { label: 'Kupferdraht', bucket: 0 },
+      { label: 'Eisen', bucket: 0 },
+      { label: 'Wasser', bucket: 0 },
+      { label: 'Stein', bucket: 1 },
+      { label: 'Sand', bucket: 1 },
+      { label: 'Holz', bucket: 1 },
+    ],
+    explain: 'Kupfer, Eisen, fast alle Metalle und auch Wasser leiten den Strom. Stein, Erde, Sand, Holz, Glas, Gummi und Plastik leiten ihn nicht.',
+  },
+  {
+    id: 'leiter-15', topic: 'leiter', type: 'cloze',
+    prompt: 'Setze die richtigen Wörter ein.',
+    text: 'Materialien, die den Strom leiten können, nennt man {0}. Leiten sie den Strom nicht, nennt man sie Nichtleiter oder {1}.',
+    choices: ['Leiter', 'Isolatoren', 'Batterien', 'Schalter'],
+    answers: ['Leiter', 'Isolatoren'],
+    explain: 'Leiter lassen den Strom durch. Nichtleiter heißen auch Isolatoren.',
+  },
+  {
+    id: 'leiter-16', topic: 'leiter', type: 'truefalse',
+    prompt: 'Wasser leitet den Strom.',
+    correct: true,
+    explain: 'Wasser leitet den Strom. Darum ist Strom in der Nähe von Wasser so gefährlich.',
+  },
 ]

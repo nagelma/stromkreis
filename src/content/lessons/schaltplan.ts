@@ -15,8 +15,8 @@ export const schaltplanLesson: Lesson = {
   taskIds: ['schaltplan-1', 'schaltplan-2', 'schaltplan-3'],
   blocks: [
     { type: 'h', text: 'Eine Geheimschrift für Stromkreise' },
-    { type: 'p', text: 'Einen Stromkreis zu zeichnen, ist mühsam. Darum gibt es Schaltzeichen. Das sind vereinfachte Zeichen für Bauteile. Auf der ganzen Welt versteht man sie gleich.' },
-    { type: 'figure', image: { kind: 'circuit', circuit: kreis, view: 'schaltplan' }, caption: 'Ein Schaltplan: links die Batterie, oben der Schalter, rechts die Lampe. Die Linien sind die Leitungen.' },
+    { type: 'p', text: 'Einen Stromkreis zu zeichnen, ist mühsam. Darum gibt es Schaltzeichen. Das sind vereinfachte Zeichen für Bauteile. Auf der ganzen Welt versteht man sie gleich. Eine Zeichnung mit Schaltzeichen nennt man Schaltskizze oder Schaltplan.' },
+    { type: 'figure', image: { kind: 'circuit', circuit: kreis, view: 'schaltplan' }, caption: 'Ein Schaltplan: links die Batterie, oben der Schalter, rechts das Lämpchen. Die Linien sind die Leitungen.' },
     { type: 'merke', text: 'Batterie: ein langer dünner Strich (Pluspol, +) und ein kurzer dicker Strich (Minuspol, −). Lampe: ein Kreis mit einem Kreuz. Schalter: offen mit schräger Linie, geschlossen mit gerader Linie. Leitung: eine gerade Linie.' },
     { type: 'merke', text: 'Achtung: Beim Schaltzeichen ist der lange Strich der Pluspol. Bei der echten Flachbatterie ist es umgekehrt: Dort ist die kurze Lasche der Pluspol.' },
     { type: 'p', text: 'Einen Schaltplan zeichnest du mit dem Lineal. Die Linien laufen immer rechtwinklig, also nur waagrecht und senkrecht. So kann jeder den Plan gut lesen.' },

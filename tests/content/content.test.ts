@@ -39,7 +39,7 @@ test('alle Themen: Aufbau der Lernseite', () => {
 })
 
 test('alle Illustrationen sind vorhanden', () => {
-  for (const n of ['gluehlampe', 'batterie-pole', 'fassung', 'steckdose', 'schalter-selbstbau', 'kabel-aufbau', 'warnschild'] as const)
+  for (const n of ['gluehlampe', 'batterie-pole', 'fassung', 'steckdose', 'schalter-selbstbau', 'kabel-aufbau', 'warnschild', 'kraftwerke'] as const)
     expect(ILLUSTRATIONS[n], n).toBeDefined()
 })
 

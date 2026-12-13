@@ -31,9 +31,9 @@ export const bauteileQuestions: Question[] = [
   {
     id: 'bauteile-04', topic: 'bauteile', type: 'choice',
     prompt: 'Welche zwei Anschlüsse hat das Glühlämpchen? Wähle zwei aus.',
-    options: [{ text: 'Gewinde' }, { text: 'Fußkontakt' }, { text: 'Glaskolben' }, { text: 'Glühdraht' }],
+    options: [{ text: 'Schraubsockel' }, { text: 'Kontaktplättchen' }, { text: 'Glaskolben' }, { text: 'Glühdraht' }],
     correct: [0, 1],
-    explain: 'An Gewinde und Fußkontakt fließt der Strom hinein und hinaus. Glaskolben und Glühdraht sind keine Anschlüsse.',
+    explain: 'An Schraubsockel und Kontaktplättchen fließt der Strom hinein und hinaus. Glaskolben und Glühdraht sind keine Anschlüsse.',
   },
   {
     id: 'bauteile-05', topic: 'bauteile', type: 'match',
@@ -52,10 +52,10 @@ export const bauteileQuestions: Question[] = [
     pairs: [
       { left: 'Glühdraht', right: 'wird heiß und leuchtet' },
       { left: 'Glaskolben', right: 'Glashülle um den Draht' },
-      { left: 'Gewinde', right: 'Anschluss zum Einschrauben' },
-      { left: 'Fußkontakt', right: 'Anschluss ganz unten' },
+      { left: 'Schraubsockel', right: 'Anschluss zum Einschrauben' },
+      { left: 'Kontaktplättchen', right: 'Anschluss ganz unten' },
     ],
-    explain: 'Der Glühdraht leuchtet. Gewinde und Fußkontakt sind die beiden Anschlüsse.',
+    explain: 'Der Glühdraht leuchtet. Schraubsockel und Kontaktplättchen sind die beiden Anschlüsse.',
   },
   {
     id: 'bauteile-07', topic: 'bauteile', type: 'cloze',
@@ -73,10 +73,10 @@ export const bauteileQuestions: Question[] = [
       { label: 'Pluspol', bucket: 0 },
       { label: 'Minuspol', bucket: 0 },
       { label: 'Glühdraht', bucket: 1 },
-      { label: 'Gewinde', bucket: 1 },
-      { label: 'Fußkontakt', bucket: 1 },
+      { label: 'Schraubsockel', bucket: 1 },
+      { label: 'Kontaktplättchen', bucket: 1 },
     ],
-    explain: 'Plus- und Minuspol sind die Anschlüsse der Batterie. Glühdraht, Gewinde und Fußkontakt gehören zum Lämpchen.',
+    explain: 'Plus- und Minuspol sind die Anschlüsse der Batterie. Glühdraht, Schraubsockel und Kontaktplättchen gehören zum Lämpchen.',
   },
   {
     id: 'bauteile-09', topic: 'bauteile', type: 'choice',
@@ -104,5 +104,26 @@ export const bauteileQuestions: Question[] = [
     image: { kind: 'svg', name: 'fassung' },
     correct: true,
     explain: 'In die Fassung drehst du das Lämpchen. Über ihre zwei Anschlüsse kommt der Strom hinein und hinaus.',
+  },
+  {
+    id: 'bauteile-12', topic: 'bauteile', type: 'cloze',
+    prompt: 'Wann leuchtet das Lämpchen? Setze die richtigen Wörter ein.',
+    text: 'Das Lämpchen leuchtet, wenn ein Pol der Batterie den {0} und der andere Pol das {1} berührt.',
+    choices: ['Sockel', 'Kontaktplättchen', 'Glaskolben', 'Glühdraht'],
+    answers: ['Sockel', 'Kontaktplättchen'],
+    explain: 'Sockel und Kontaktplättchen sind die zwei Anschlüsse des Lämpchens. Jeder braucht einen anderen Pol der Batterie.',
+  },
+  {
+    id: 'bauteile-13', topic: 'bauteile', type: 'choice',
+    prompt: 'Woraus ist der Glühdraht im Lämpchen?',
+    options: [{ text: 'Aus Wolfram' }, { text: 'Aus Glas' }, { text: 'Aus Gummi' }],
+    correct: [0],
+    explain: 'Der Glühdraht ist aus dem Metall Wolfram. Er hält die große Hitze aus, wenn er leuchtet.',
+  },
+  {
+    id: 'bauteile-14', topic: 'bauteile', type: 'truefalse',
+    prompt: 'Das Lämpchen leuchtet, wenn beide Pole der Batterie nur den Schraubsockel berühren.',
+    correct: false,
+    explain: 'Ein Pol muss den Sockel berühren und der andere Pol das Kontaktplättchen. Sonst fließt kein Strom durch den Glühdraht.',
   },
 ]

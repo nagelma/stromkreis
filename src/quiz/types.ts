@@ -38,5 +38,5 @@ export interface LastResult {
 }
 
 export const TOPIC_QUIZ_SIZE = 6
-export const PROBE_SIZE = 14
-export const PROBE_TOPICS: TopicId[] = ['stromkreis', 'bauteile', 'leiter', 'schalter', 'schaltplan', 'schaltungen', 'gefahren']
+export const PROBE_SIZE = 18
+export const PROBE_TOPICS: TopicId[] = ['stromkreis', 'bauteile', 'leiter', 'schalter', 'schaltplan', 'schaltungen', 'gefahren', 'alltag', 'energie']

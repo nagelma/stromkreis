@@ -1,1 +1,1 @@
-export type IllustrationName = 'gluehlampe' | 'batterie-pole' | 'fassung' | 'steckdose' | 'schalter-selbstbau' | 'kabel-aufbau' | 'warnschild' | 'symbol-batterie' | 'symbol-lampe' | 'symbol-schalter-offen' | 'symbol-schalter-zu'
+export type IllustrationName = 'gluehlampe' | 'batterie-pole' | 'fassung' | 'steckdose' | 'schalter-selbstbau' | 'kabel-aufbau' | 'warnschild' | 'kraftwerke' | 'symbol-batterie' | 'symbol-lampe' | 'symbol-schalter-offen' | 'symbol-schalter-zu'

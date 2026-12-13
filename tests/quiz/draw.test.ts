@@ -4,25 +4,28 @@ import type { Question } from '../../src/quiz/types'
 import { mulberry32 } from '../../src/lib/rng'
 import { build, poolFor, tf } from './helpers'
 
+test('Probe-Größe: je 2 Fragen für jedes Thema', () => {
+  expect(PROBE_SIZE).toBe(2 * PROBE_TOPICS.length)
+})
+
 const ids = (p: { q: Question }[]) => p.map(x => x.q.id)
 
-test('Probe: 14 Fragen, je 2 pro Thema, keine doppelt, max. 1 build', () => {
-  const pool = [...poolFor([...PROBE_TOPICS, 'alltag'], 5), ...PROBE_TOPICS.map(t => build(`b-${t}`, t))]
+test('Probe: 18 Fragen, je 2 pro Thema, keine doppelt, max. 1 build', () => {
+  const pool = [...poolFor(PROBE_TOPICS, 5), ...PROBE_TOPICS.map(t => build(`b-${t}`, t))]
   for (let seed = 1; seed <= 30; seed++) {
     const r = drawQuiz(pool, { kind: 'probe' }, mulberry32(seed), [])
     expect(r).toHaveLength(PROBE_SIZE)
     expect(new Set(ids(r)).size).toBe(PROBE_SIZE)
     for (const t of PROBE_TOPICS) expect(r.filter(x => x.q.topic === t)).toHaveLength(2)
     expect(r.filter(x => x.q.type === 'build').length).toBeLessThanOrEqual(1)
-    expect(r.some(x => x.q.topic === 'alltag')).toBe(false)
   }
 })
 
 test('Probe: Thema mit nur einer Frage liefert eine, nie Duplikate', () => {
   const pool = [...poolFor(PROBE_TOPICS.slice(1), 3), tf('only', PROBE_TOPICS[0])]
   const r = drawQuiz(pool, { kind: 'probe' }, mulberry32(3), [])
-  expect(r).toHaveLength(13)
-  expect(new Set(ids(r)).size).toBe(13)
+  expect(r).toHaveLength(PROBE_SIZE - 1)
+  expect(new Set(ids(r)).size).toBe(PROBE_SIZE - 1)
 })
 
 test('Probe ist nicht nach Themen gruppiert', () => {

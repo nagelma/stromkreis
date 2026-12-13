@@ -115,4 +115,12 @@ export const stromkreisQuestions: Question[] = [
     prompt: 'Mach den Kreis zu! Dann leuchtet das Lämpchen.',
     explain: 'Das fehlende Kabel führt vom Lämpchen zurück zum Minuspol. So schließt sich der Kreis.',
   },
+  {
+    id: 'stromkreis-13', topic: 'stromkreis', type: 'cloze',
+    prompt: 'Setze die richtigen Wörter ein.',
+    text: 'Der Strom fließt {0} in einem Kreislauf, dem {1}.',
+    choices: ['unsichtbar', 'Stromkreislauf', 'sichtbar', 'Schaltplan'],
+    answers: ['unsichtbar', 'Stromkreislauf'],
+    explain: 'Strom kann man nicht sehen. Er fließt in einem Kreislauf, dem Stromkreislauf.',
+  },
 ]

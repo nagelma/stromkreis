@@ -154,4 +154,34 @@ export const gefahrenQuestions: Question[] = [
     prompt: 'Repariere die Schaltung: Das Lämpchen leuchtet nicht, die Batterie wird heiß.',
     explain: 'Ein Kabel nimmt eine Abkürzung am Lämpchen vorbei. Ohne dieses Kabel fließt der Strom durch das Lämpchen.',
   },
+  {
+    id: 'gefahren-17', topic: 'gefahren', type: 'choice',
+    prompt: 'Es gewittert und du bist draußen. Was ist richtig?',
+    options: [
+      { text: 'Ich stelle mich niemals unter einen Baum.' },
+      { text: 'Ich stelle mich unter den höchsten Baum.' },
+      { text: 'Ich lasse schnell noch meinen Drachen steigen.' },
+    ],
+    correct: [0],
+    explain: 'Der Blitz schlägt gern in hohe Bäume ein. Stell dich bei Gewitter niemals unter einen Baum.',
+  },
+  {
+    id: 'gefahren-18', topic: 'gefahren', type: 'truefalse',
+    prompt: 'Einen Drachen darf man gut in der Nähe von Stromleitungen steigen lassen.',
+    correct: false,
+    explain: 'Der Drachen kann sich in der Stromleitung verfangen. Das ist lebensgefährlich. Lass Drachen nur weit weg von Stromleitungen steigen.',
+  },
+  {
+    id: 'gefahren-19', topic: 'gefahren', type: 'sort',
+    prompt: 'Richtig oder gefährlich?',
+    buckets: ['Richtig', 'Gefährlich'],
+    items: [
+      { label: 'Vor dem Basteln den Stecker aus der Steckdose ziehen', bucket: 0 },
+      { label: 'Mit trockenen Händen den Lichtschalter drücken', bucket: 0 },
+      { label: 'In der Badewanne Musik vom Handy am Ladekabel hören', bucket: 1 },
+      { label: 'An einem Gerät basteln, dessen Stecker in der Steckdose steckt', bucket: 1 },
+      { label: 'Ein Kabel mit kaputter Isolierung anfassen', bucket: 1 },
+    ],
+    explain: 'Stecker raus vor dem Basteln, trockene Hände, keine Geräte in der Badewanne und Finger weg von kaputten Kabeln.',
+  },
 ]

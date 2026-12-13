@@ -176,4 +176,12 @@ export const schaltplanQuestions: Question[] = [
     correct: false,
     explain: 'Beim Schaltzeichen ist der lange Strich der Pluspol. Bei der echten Flachbatterie ist es umgekehrt: Dort ist die kurze Lasche der Pluspol.',
   },
+  {
+    id: 'schaltplan-16', topic: 'schaltplan', type: 'cloze',
+    prompt: 'Setze die richtigen Wörter ein.',
+    text: 'Wenn du einen Stromkreis zeichnen willst, verwendest du bestimmte {0}. Das nennt man eine {1} oder einen Schaltplan.',
+    choices: ['Symbole', 'Schaltskizze', 'Batterie', 'Farben'],
+    answers: ['Symbole', 'Schaltskizze'],
+    explain: 'Für Bauteile gibt es feste Symbole, die Schaltzeichen. Die Zeichnung heißt Schaltskizze oder Schaltplan.',
+  },
 ]

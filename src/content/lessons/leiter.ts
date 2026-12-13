@@ -17,9 +17,9 @@ export const leiterLesson: Lesson = {
     { type: 'h', text: 'Wer lässt den Strom durch?' },
     { type: 'p', text: 'Nicht jeder Gegenstand lässt Strom durch. Das kannst du mit einem Prüfstand testen. Das ist ein Stromkreis mit einer Lücke. In die Lücke legst du den Gegenstand.' },
     { type: 'figure', image: { kind: 'circuit', circuit: pruefstand, view: 'bild' }, caption: 'Prüfstand: Der Nagel liegt in der Lücke. Das Lämpchen leuchtet. Der Nagel leitet den Strom.' },
-    { type: 'merke', text: 'Leiter lassen Strom durch: Metalle (Eisen, Kupfer, Aluminium, Münzen …) und Graphit (die Bleistiftmine). Dann leuchtet das Lämpchen.' },
-    { type: 'merke', text: 'Nichtleiter (Isolatoren) lassen keinen Strom durch: Holz, Kunststoff, Glas, Gummi, Papier und Stoff. Dann bleibt das Lämpchen dunkel.' },
-    { type: 'p', text: 'Nichtleiter sind sehr nützlich. Die Hülle um ein Kabel ist aus Kunststoff. Sie schützt uns, weil kein Strom durch sie fließt.' },
-    { type: 'merke', text: 'Wasser und dein Körper leiten den Strom aus der Steckdose. Fass deshalb nie mit nassen Händen an Elektrogeräte!' },
+    { type: 'merke', text: 'Gute Leiter lassen den Strom durch: Kupferdraht, Eisen und fast alle Metalle. Auch Wasser leitet den Strom. Und Graphit, die Bleistiftmine. Dann leuchtet das Lämpchen.' },
+    { type: 'merke', text: 'Schlechte Leiter oder Nichtleiter lassen keinen Strom durch: Gummi und Plastik, Stein und Erde, Holz, Sand und Glas. Auch Papier und Stoff. Dann bleibt das Lämpchen dunkel.' },
+    { type: 'merke', text: 'Materialien, die den Strom leiten können, nennt man Leiter. Leiten sie den Strom nicht, nennt man sie Nichtleiter oder Isolatoren.' },
+    { type: 'p', text: 'Nichtleiter sind sehr nützlich. Die Hülle um ein Kabel ist aus Kunststoff. Sie schützt uns, weil kein Strom durch sie fließt. Wasser und dein Körper leiten den Strom aus der Steckdose. Fass deshalb nie mit nassen Händen an Elektrogeräte!' },
   ],
 }

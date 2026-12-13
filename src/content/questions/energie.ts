@@ -1,0 +1,100 @@
+import type { Question } from '../../quiz/types'
+
+export const energieQuestions: Question[] = [
+  {
+    id: 'energie-01', topic: 'energie', type: 'match',
+    prompt: 'Welches Kraftwerk nutzt welche Energiequelle?',
+    pairs: [
+      { left: 'Wasserkraftwerk', right: 'fließendes Wasser' },
+      { left: 'Windkraftwerk', right: 'Wind' },
+      { left: 'Solarzelle', right: 'Sonnenlicht' },
+      { left: 'Wärmekraftwerk', right: 'Kohle, Erdgas oder Erdöl' },
+    ],
+    explain: 'Jedes Kraftwerk nutzt eine andere Energiequelle, um Strom zu erzeugen.',
+  },
+  {
+    id: 'energie-02', topic: 'energie', type: 'sort',
+    prompt: 'Erneuerbar oder nicht? Ordne zu.',
+    buckets: ['Erneuerbare Energie', 'Geht irgendwann aus'],
+    items: [
+      { label: 'Wind', bucket: 0 },
+      { label: 'Sonne', bucket: 0 },
+      { label: 'Wasser', bucket: 0 },
+      { label: 'Kohle', bucket: 1 },
+      { label: 'Erdgas', bucket: 1 },
+      { label: 'Erdöl', bucket: 1 },
+    ],
+    explain: 'Wind, Sonne und Wasser gehen uns nicht aus. Kohle, Erdgas und Erdöl sind fossile Brennstoffe. Sie werden irgendwann ausgehen.',
+  },
+  {
+    id: 'energie-03', topic: 'energie', type: 'choice',
+    prompt: 'Was treibt das Wasser in einem Wasserkraftwerk heute an?',
+    options: [{ text: 'Eine Turbine' }, { text: 'Ein Wasserrad aus Holz' }, { text: 'Eine Batterie' }],
+    correct: [0],
+    explain: 'Früher gab es Wasserräder aus Holz. Heute treibt das Wasser eine Turbine an. Die Turbine wandelt die Kraft des Wassers in Strom um.',
+  },
+  {
+    id: 'energie-04', topic: 'energie', type: 'cloze',
+    prompt: 'Setze die richtigen Wörter ein.',
+    text: 'Die Propeller eines Windrads nennt man {0}. Im Inneren wandelt ein {1} die Kraft des Windes in Strom um. Viele Windräder zusammen heißen {2}.',
+    choices: ['Rotoren', 'Generator', 'Windpark', 'Schalter', 'Stausee'],
+    answers: ['Rotoren', 'Generator', 'Windpark'],
+    explain: 'Die Rotoren drehen sich im Wind. Der Generator macht daraus Strom. Mehrere Windräder an einem Ort sind ein Windpark.',
+  },
+  {
+    id: 'energie-05', topic: 'energie', type: 'truefalse',
+    prompt: 'Je schneller sich die Rotoren eines Windrads drehen, desto mehr Strom wird erzeugt.',
+    correct: true,
+    explain: 'Viel Wind dreht die Rotoren schnell. Dann erzeugt das Windrad mehr Strom.',
+  },
+  {
+    id: 'energie-06', topic: 'energie', type: 'choice',
+    prompt: 'Was sind fossile Brennstoffe?',
+    options: [
+      { text: 'Tote Pflanzen und Tiere, die vor langer Zeit unter der Erde verrottet sind' },
+      { text: 'Getrocknetes Holz aus dem Wald' },
+      { text: 'Wind und Sonnenlicht' },
+    ],
+    correct: [0],
+    explain: 'Kohle, Erdgas und Erdöl sind aus Pflanzen und Tieren entstanden, die vor sehr langer Zeit unter der Erde verrottet sind.',
+  },
+  {
+    id: 'energie-07', topic: 'energie', type: 'choice',
+    prompt: 'Wo findest du kleine Solarzellen?',
+    options: [{ text: 'Am Solartaschenrechner' }, { text: 'Im Kühlschrank' }, { text: 'In der Steckdose' }],
+    correct: [0],
+    explain: 'Der Solartaschenrechner hat kleine Solarzellen. Wenn Licht darauf fällt, erzeugen sie Strom.',
+  },
+  {
+    id: 'energie-08', topic: 'energie', type: 'cloze',
+    prompt: 'Setze die richtigen Wörter ein.',
+    text: 'Bei einem Wasserkraftwerk wird ein Fluss gestaut. So entsteht ein {0}. Große Solarzellen auf dem Dach nennt man {1}.',
+    choices: ['Stausee', 'Photovoltaikanlage', 'Windpark', 'Kraftstoff'],
+    answers: ['Stausee', 'Photovoltaikanlage'],
+    explain: 'Hinter der Staumauer sammelt sich das Wasser im Stausee. Eine Photovoltaikanlage macht aus Sonnenlicht Strom fürs Haus.',
+  },
+  {
+    id: 'energie-09', topic: 'energie', type: 'truefalse',
+    prompt: 'Atomkraftwerke gehören zu den Wärmekraftwerken.',
+    correct: true,
+    explain: 'Im Atomkraftwerk werden Atome gespalten. Dabei entsteht Wärme. Darum gehört es zu den Wärmekraftwerken.',
+  },
+  {
+    id: 'energie-10', topic: 'energie', type: 'choice',
+    prompt: 'Warum möchten immer mehr Länder ohne Atomkraftwerke auskommen?',
+    options: [
+      { text: 'Bei Unfällen kann Radioaktivität austreten. Das ist sehr gefährlich.' },
+      { text: 'Atomkraftwerke erzeugen gar keinen Strom.' },
+      { text: 'Atomkraftwerke brauchen zu viel Wind.' },
+    ],
+    correct: [0],
+    explain: 'Bei einem Unfall kann Radioaktivität austreten. Das ist für Menschen, Tiere und die Landschaft sehr gefährlich.',
+  },
+  {
+    id: 'energie-11', topic: 'energie', type: 'choice',
+    prompt: 'In welchem Land steht das größte Wasserkraftwerk?',
+    options: [{ text: 'In Brasilien' }, { text: 'In Deutschland' }, { text: 'In Italien' }],
+    correct: [0],
+    explain: 'Das größte Wasserkraftwerk steht in Brasilien, in Südamerika.',
+  },
+]
